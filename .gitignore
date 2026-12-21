@@ -2,3 +2,5 @@
 .env.*
 !/.env.example
 OPENAI_API_KEY
+/maria-voice-review/
+/refunds.draft.html

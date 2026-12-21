@@ -19,10 +19,12 @@ The site checks for `maria-welcome.mp3`. If the approved audio is not present ye
 ## Recommended OpenAI TTS Direction
 
 - Provider: OpenAI
-- Model target: `gpt-4o-mini-tts`
+- Generator model: `gpt-realtime-2.1-mini` via the Realtime API. See [OpenAI’s speech migration guidance](https://developers.openai.com/api/docs/guides/text-to-speech).
 - First voice test: `marin`
 - Backup voice test: `cedar`
 - Tone: warm, calm, concise, luxury concierge
+
+Run `node tools/generate-maria-tts.mjs welcome` and `node tools/generate-maria-tts.mjs welcome-es` with Node.js 24+ and a project API key in the local `.env`. Review the WAV previews under `maria-voice-review/` for exact wording, voice quality, and pronunciation. Convert approved clips to MP3 and update their asset versions before publishing. The generator leaves the existing approved MP3s and their provenance in the manifest intact.
 
 ## Customer Experience
 

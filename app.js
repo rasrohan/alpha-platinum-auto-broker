@@ -1,6 +1,6 @@
 const STRIPE_CHECKOUT_URLS = {
   standard: "https://buy.stripe.com/cNifZhbdEeACg6Sczf73G04",
-  premium: "https://buy.stripe.com/7sY8wPepQ9gi2g2czf73G05"
+  premium: ""
 };
 
 const STRIPE_CHECKOUT_READY = {
@@ -40,46 +40,43 @@ const MARIA_AUDIO_CLIPS = {
 const translations = {
   en: {
     pageTitle: "Alpha Platinum Auto Broker | Premium Vehicle Procurement Concierge",
-    metaDescription: "Alpha Platinum Auto Broker helps qualified buyers source premium U.S. vehicles through licensed dealer relationships in Georgia and South Florida.",
+    metaDescription: "Alpha Platinum Auto Broker helps buyers source premium U.S. vehicles, with a focus on Georgia and expansion into South Florida under development.",
     brandSmall: "Auto Broker",
     nav: ["Showroom", "Custom Sourcing", "Process", "Standards", "About", "Contact"],
     heroEyebrow: "Rowtronic LLC DBA",
-    heroCopy: "A virtual luxury auto showroom and procurement concierge for qualified buyers seeking premium U.S. vehicles through trusted licensed dealer relationships in Georgia and South Florida.",
+    heroCopy: "A vehicle sourcing concierge and virtual showroom for buyers seeking premium U.S. vehicles. Our sourcing focus is Georgia, with expansion into South Florida under development.",
     browseShowroom: "Browse Showroom",
     tellUs: "Tell Us What You Want",
     regionLabels: ["Primary sourcing lanes", "Expansion lane", "Buyer support"],
-    regionTitles: ["Georgia Partner Inventory", "South Florida Dealer Network", "International Intake + Export Coordination"],
+    regionTitles: ["Georgia Vehicle Sourcing", "South Florida Expansion", "International Intake + Export Coordination"],
     atlWidget: {
       label: "ATL operations desk",
       time: "Atlanta local time",
       weather: "ATL weather watch",
       status: "Desk status",
       statusText: "Monitoring buyer requests",
-      loadingDate: "Loading date...",
-      loadingWeather: "Checking...",
       unavailable: "Weather unavailable"
     },
     showroomEyebrow: "Virtual Showroom",
     showroomTitle: "Featured sourcing opportunities",
     opportunityEyebrow: "Curated Sourcing Opportunities",
-    showroomDisclaimer: "Vehicles displayed are representative target profiles and recent procurement models available through our licensed U.S. dealer network. Vehicles are not owned inventory. Selecting a model sets your preferred target specifications for custom sourcing. Real-time dealer availability, market pricing, and VIN selection are verified during the dealer sales team review.",
-    weeklyTitle: "Featured Sourcing Target of the Week",
-    weeklyCopy: "Three rotating high-interest target specs selected for qualified buyers this week. These are sourcing targets, not owned inventory.",
-    weeklyBadge: "Weekly Sourcing Spotlight",
-    weeklyWindow: "Week of October 12, 2026",
-    weeklyMariaNote: (vehicle) => `I am interested in the weekly sourcing spotlight: ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
+    showroomDisclaimer: "The showroom displays example specifications for your search. The selling dealer confirms availability, pricing, and the VIN of any vehicle offered.",
+    weeklyTitle: "Featured Sourcing Targets",
+    weeklyCopy: "Examples of vehicles we can search for on request. The selling dealer confirms current availability and pricing.",
+    weeklyBadge: "Featured Sourcing Target",
+    weeklyMariaNote: (vehicle) => `I am interested in sourcing a ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
     aboutEyebrow: "Built From Real Service Experience",
     aboutTitle: "A concierge desk for serious vehicle buyers",
     aboutCopy: "Alpha Platinum Auto Broker was registered in Georgia in 2023 after years of seeing the same opportunity: overseas buyers want access to premium U.S. vehicles, but they need a trustworthy local process to help find, verify, and coordinate the right deal.",
     founderSummary: "Founder Background",
     founderCopy1: "The foundation is more than 25 years of customer service, logistics, field support, and dispatch experience across New York, South Florida, and Atlanta. That includes bus operations with Adirondack and New York Transit in Albany, nine years as a Dish Network installer and lead technician in South Florida, and more than 16 years as a technician and dispatcher with Prime Rangers Inc. in Atlanta.",
-    founderCopy2: "The original spark came from a 2018 ATL Airport ride conversation about international demand for American vehicles. The business sat quiet after registration, then came back to life in 2026 as high-end dealer inventory started appearing through trusted local relationships.",
+    founderCopy2: "The idea began in 2018 with a conversation near Atlanta’s airport about helping international buyers source U.S. vehicles.",
     lanesTitle: "Sourcing Lanes",
-    lanesCopy1: "Current development focuses on Georgia partner inventory and a South Florida exotic-vehicle lane. Fort Lauderdale Collection is logged internally as a prospective South Florida lead because its public inventory categories include luxury and exotic brands such as Ferrari, Lamborghini, Bentley, Rolls-Royce, Porsche, Mercedes-Benz, Lexus, Land Rover, and more.",
-    lanesCopy2: "Dealer names are treated as prospective or verified sourcing relationships only. Public partner claims should wait until permission or a formal agreement exists.",
+    lanesCopy1: "We focus on Georgia and are exploring sourcing options in South Florida.",
+    lanesCopy2: "We confirm dealer participation and vehicle availability for each request.",
     sourceEyebrow: "Custom Procurement Intake",
-    sourceTitle: "Tell us what you want. We will find it.",
-    sourceCopy: "Submit the desired make, model, budget, destination, and timing. Alpha Platinum reviews the request, confirms the right concierge service fee lane, then begins active sourcing after the concierge service fee is confirmed.",
+    sourceTitle: "Tell us what you’re looking for",
+    sourceCopy: "Prepare a request with your vehicle preferences, budget, destination, and timing. Send it to Alpha Platinum for review so the team can confirm the search scope and service fee with you.",
     currentTier: "Estimated concierge service fee only",
     feeBoundary: "Vehicle price, shipping, taxes, title, dealer, customs, and export costs are separate.",
     standardConcierge: "Standard Concierge",
@@ -122,7 +119,7 @@ const translations = {
       timelineOptions: ["Ready now", "Within 14 days", "Within 30 days", "Researching options"],
       tierOptions: ["Standard Concierge - $699 service fee only", "Premium Concierge - $1,499 service fee only"]
     },
-    tierDefault: "Standard Concierge applies to $20K-$34,999 requests unless premium sourcing criteria apply. Concierge fees do not include vehicle price, shipping, taxes, customs, title, dealer, or export costs.",
+    tierDefault: "Standard Concierge applies to budgets of $20,000–$34,999. The service fee is separate from vehicle and third-party costs.",
     tierPremiumDetected: "Premium Concierge applies to $35K-$120K requests and premium sourcing criteria.",
     tierManual: "Fee lane is calculated from the intake details.",
     tierShowroom: "Showroom vehicle is pre-classified for premium concierge sourcing.",
@@ -142,7 +139,7 @@ const translations = {
     legalReview: "Review:",
     privacyNotice: "Privacy Notice",
     termsOfUse: "Terms of Use",
-    startIntake: "Start Intake",
+    startIntake: "Prepare request",
     resetIntake: "Reset",
     processEyebrow: "Concierge Sourcing Process",
     processTitle: "From dream vehicle to serious sourcing request",
@@ -171,7 +168,7 @@ const translations = {
     disclosureTitle: "Corporate & logistics disclosures",
     disclosureCopy: [
       "Alpha Platinum Auto Broker operates as a DBA of Rowtronic LLC. Our service focuses on buyer intake, vehicle sourcing support, procurement coordination, dealer communication, and logistics guidance.",
-      "Alpha Platinum Auto Broker is not an exclusive agent, franchise, or representative of any single dealership. We source through trusted licensed dealer relationships in Georgia and South Florida to help clients identify available premium vehicles.",
+      "Alpha Platinum provides independent sourcing support. The licensed selling dealer confirms vehicle availability and final sale terms.",
       "Alpha Platinum Auto Broker does not directly sell, finance, title, or export vehicles. Final vehicle sale terms, title documentation, taxes, fees, dealer paperwork, export documentation, sanctions screening, destination import eligibility, and customs requirements are handled by the licensed selling dealer and applicable third-party providers."
     ],
     footer: "© 2026 Rowtronic LLC. Alpha Platinum Auto Broker DBA. Independent vehicle procurement concierge.",
@@ -188,51 +185,55 @@ const translations = {
       verify: "Verify",
       source: "Source"
     },
-    formDemo: "This fee lane is pending Stripe checkout setup. Please contact Alpha Platinum so the team can send the correct secure payment link.",
-    checkoutReferenceNote: (leadId) => `Use Lead ID ${leadId} as your payment reference.`
+    intakeHandoff: {
+      title: "Review and send your request",
+      draft: "Request draft",
+      email: "Open email draft",
+      checkout: "Continue to Stripe",
+      prepared: (leadId) => `Lead ID ${leadId}. Open the draft and press Send in your email app, or copy the request and send it to rowtronicconsulting@gmail.com.`,
+      standard: "After the team confirms the service scope and refund terms, use the Stripe link to pay the concierge fee. Stripe receives your Lead ID. Send the vehicle request separately.",
+      premium: "Premium checkout is pending. The team can follow up about payment after reviewing your request."
+    }
   },
   es: {
     pageTitle: "Alpha Platinum Auto Broker | Conserje de Procuración de Vehículos Premium",
-    metaDescription: "Alpha Platinum Auto Broker ayuda a compradores calificados a localizar vehículos premium en EE. UU. mediante relaciones con concesionarios autorizados en Georgia y el sur de Florida.",
+    metaDescription: "Alpha Platinum Auto Broker ayuda a localizar vehículos premium de EE. UU. con enfoque en Georgia y planes de expansión al sur de Florida.",
     brandSmall: "Auto Broker",
     nav: ["Showroom", "Búsqueda Personalizada", "Proceso", "Estándares", "Acerca", "Contacto"],
     heroEyebrow: "Rowtronic LLC DBA",
-    heroCopy: "Un showroom virtual de autos de lujo y conserje de procuración para compradores calificados que buscan vehículos premium de EE. UU. mediante relaciones con concesionarios autorizados en Georgia y el sur de Florida.",
+    heroCopy: "Sala de exhibición virtual y servicio de búsqueda de vehículos premium de EE. UU. Nos enfocamos en Georgia y exploramos opciones en el sur de Florida.",
     browseShowroom: "Ver Showroom",
     tellUs: "Dinos Qué Buscas",
     regionLabels: ["Rutas principales", "Ruta de expansión", "Soporte al comprador"],
-    regionTitles: ["Inventario Asociado en Georgia", "Red de Concesionarios del Sur de Florida", "Intake Internacional + Coordinación de Exportación"],
+    regionTitles: ["Búsqueda de vehículos en Georgia", "Expansión al sur de Florida", "Solicitudes internacionales y coordinación de exportación"],
     atlWidget: {
       label: "Mesa de operaciones ATL",
       time: "Hora local de Atlanta",
       weather: "Clima ATL",
       status: "Estado del desk",
       statusText: "Monitoreando solicitudes",
-      loadingDate: "Cargando fecha...",
-      loadingWeather: "Consultando...",
       unavailable: "Clima no disponible"
     },
     showroomEyebrow: "Showroom Virtual",
     showroomTitle: "Oportunidades destacadas de búsqueda",
     opportunityEyebrow: "Oportunidades Curadas",
-    showroomDisclaimer: "Los vehículos mostrados son perfiles objetivo representativos y modelos recientes de procuración disponibles mediante nuestra red de concesionarios autorizados en EE. UU. No son inventario propio. Seleccionar un modelo define tus especificaciones objetivo para búsqueda personalizada. La disponibilidad real, precios de mercado y selección de VIN se verifican durante la revisión del equipo de ventas del concesionario.",
-    weeklyTitle: "Objetivo Destacado de Búsqueda de la Semana",
-    weeklyCopy: "Tres specs objetivo rotativos de alto interés seleccionados para compradores calificados esta semana. Son objetivos de búsqueda, no inventario propio.",
-    weeklyBadge: "Spotlight Semanal",
-    weeklyWindow: "Semana del 12 de octubre de 2026",
-    weeklyMariaNote: (vehicle) => `Estoy interesado en el spotlight semanal de búsqueda: ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
+    showroomDisclaimer: "La sala de exhibición muestra ejemplos de especificaciones para tu búsqueda. El concesionario vendedor confirma la disponibilidad, el precio y el VIN de cada vehículo ofrecido.",
+    weeklyTitle: "Vehículos destacados para tu búsqueda",
+    weeklyCopy: "Ejemplos de vehículos que podemos buscar por encargo. El concesionario vendedor confirma la disponibilidad y el precio.",
+    weeklyBadge: "Objetivo de búsqueda destacado",
+    weeklyMariaNote: (vehicle) => `Me interesa buscar un ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
     aboutEyebrow: "Construido Desde Experiencia Real de Servicio",
     aboutTitle: "Un escritorio conserje para compradores serios",
     aboutCopy: "Alpha Platinum Auto Broker fue registrado en Georgia en 2023 después de años viendo la misma oportunidad: compradores internacionales quieren acceso a vehículos premium de EE. UU., pero necesitan un proceso local confiable para ayudar a encontrar, verificar y coordinar la compra correcta.",
     founderSummary: "Historia del Fundador",
     founderCopy1: "La base es más de 25 años de experiencia en servicio al cliente, logística, soporte de campo y despacho en Nueva York, el sur de Florida y Atlanta. Incluye operaciones de autobús con Adirondack y New York Transit en Albany, nueve años como instalador y técnico líder de Dish Network en el sur de Florida, y más de 16 años como técnico y despachador con Prime Rangers Inc. en Atlanta.",
-    founderCopy2: "La chispa original vino de una conversación durante un viaje desde el aeropuerto ATL en 2018 sobre la demanda internacional de vehículos americanos. El negocio quedó quieto después del registro, y volvió a tomar vida en 2026 cuando inventario de alta gama empezó a aparecer por relaciones locales de confianza.",
+    founderCopy2: "La idea surgió en 2018 de una conversación cerca del aeropuerto de Atlanta sobre cómo ayudar a compradores internacionales a localizar vehículos de EE. UU.",
     lanesTitle: "Rutas de Búsqueda",
-    lanesCopy1: "El desarrollo actual se enfoca en inventario asociado de Georgia y una ruta de vehículos exóticos en el sur de Florida. Fort Lauderdale Collection está registrado internamente como un prospecto del sur de Florida porque sus categorías públicas de inventario incluyen marcas de lujo y exóticas como Ferrari, Lamborghini, Bentley, Rolls-Royce, Porsche, Mercedes-Benz, Lexus, Land Rover y más.",
-    lanesCopy2: "Los nombres de concesionarios se tratan solamente como relaciones prospectivas o verificadas de búsqueda. Cualquier declaración pública de alianza debe esperar permiso o un acuerdo formal.",
+    lanesCopy1: "Nos enfocamos en Georgia y exploramos opciones de búsqueda en el sur de Florida.",
+    lanesCopy2: "Confirmamos la participación del concesionario y la disponibilidad de los vehículos para cada solicitud.",
     sourceEyebrow: "Intake de Procuración Personalizada",
-    sourceTitle: "Dinos qué quieres. Nosotros lo buscamos.",
-    sourceCopy: "Envía la marca, modelo, presupuesto, destino y tiempo deseado. Alpha Platinum revisa la solicitud, confirma la tarifa correcta de servicio concierge y comienza la búsqueda activa después de confirmar la tarifa de servicio concierge.",
+    sourceTitle: "Dinos qué vehículo buscas",
+    sourceCopy: "Prepara una solicitud con tus preferencias, presupuesto, destino y plazo. Envíala a Alpha Platinum para que el equipo confirme contigo el alcance de la búsqueda y la tarifa del servicio.",
     currentTier: "Tarifa estimada de servicio concierge solamente",
     feeBoundary: "Precio del vehículo, envío, impuestos, título, dealer, aduana y costos de exportación son separados.",
     standardConcierge: "Concierge Estándar",
@@ -275,7 +276,7 @@ const translations = {
       timelineOptions: ["Listo ahora", "Dentro de 14 días", "Dentro de 30 días", "Investigando opciones"],
       tierOptions: ["Concierge Estándar - $699 tarifa de servicio solamente", "Concierge Premium - $1,499 tarifa de servicio solamente"]
     },
-    tierDefault: "Concierge Estándar aplica a solicitudes de $20K-$34,999 salvo que existan criterios premium. Las tarifas concierge no incluyen precio del vehículo, envío, impuestos, aduana, título, dealer ni costos de exportación.",
+    tierDefault: "Concierge Estándar aplica a presupuestos de $20,000 a $34,999. La tarifa es independiente del precio del vehículo y de los costos de terceros.",
     tierPremiumDetected: "Concierge Premium aplica a solicitudes de $35K-$120K y criterios de búsqueda premium.",
     tierManual: "La tarifa se calcula con los detalles del intake.",
     tierShowroom: "Este vehículo del showroom está preclasificado para conserje premium.",
@@ -295,7 +296,7 @@ const translations = {
     legalReview: "Revisar:",
     privacyNotice: "Aviso de Privacidad",
     termsOfUse: "Términos de Uso",
-    startIntake: "Iniciar Intake",
+    startIntake: "Preparar solicitud",
     resetIntake: "Limpiar",
     processEyebrow: "Proceso de Busqueda Concierge",
     processTitle: "Del vehiculo sonado a una solicitud seria",
@@ -324,7 +325,7 @@ const translations = {
     disclosureTitle: "Divulgaciones corporativas y logísticas",
     disclosureCopy: [
       "Alpha Platinum Auto Broker opera como DBA de Rowtronic LLC. Nuestro servicio se enfoca en intake de compradores, soporte de búsqueda de vehículos, coordinación de procuración, comunicación con concesionarios y orientación logística.",
-      "Alpha Platinum Auto Broker no es agente exclusivo, franquicia ni representante de ningún concesionario individual. Buscamos mediante relaciones con concesionarios autorizados en Georgia y el sur de Florida para ayudar a clientes a identificar vehículos premium disponibles.",
+      "Alpha Platinum ofrece apoyo independiente de búsqueda. El concesionario vendedor autorizado confirma la disponibilidad y las condiciones finales de venta.",
       "Alpha Platinum Auto Broker no vende, financia, titula ni exporta vehículos directamente. Los términos finales de venta, documentación de título, impuestos, cargos, documentos del concesionario, documentación de exportación, revisión de sanciones, elegibilidad de importación del destino y requisitos de aduana son manejados por el concesionario autorizado y proveedores terceros aplicables."
     ],
     footer: "© 2026 Rowtronic LLC. Alpha Platinum Auto Broker DBA. Conserje independiente de procuración vehicular.",
@@ -341,8 +342,15 @@ const translations = {
       verify: "Verificar",
       source: "Buscar"
     },
-    formDemo: "Esta tarifa está pendiente de configuración en Stripe. Por favor contacta a Alpha Platinum para que el equipo envíe el enlace de pago seguro correcto.",
-    checkoutReferenceNote: (leadId) => `Usa el Lead ID ${leadId} como referencia de pago.`
+    intakeHandoff: {
+      title: "Revisa y envía tu solicitud",
+      draft: "Borrador de solicitud",
+      email: "Abrir borrador de correo",
+      checkout: "Continuar a Stripe",
+      prepared: (leadId) => `ID de solicitud ${leadId}. Abre el borrador y pulsa Enviar en tu aplicación de correo, o copia la solicitud y envíala a rowtronicconsulting@gmail.com.`,
+      standard: "Cuando el equipo confirme el alcance del servicio y las condiciones de reembolso, utiliza el enlace de Stripe para pagar la tarifa. Stripe recibe el ID. Envía la solicitud del vehículo por separado.",
+      premium: "El pago Premium está pendiente. El equipo puede contactarte sobre el pago después de revisar tu solicitud."
+    }
   }
 };
 
@@ -350,7 +358,7 @@ const mariaTranslations = {
   en: {
     launcher: "Chat with Maria",
     nudge: "Need help choosing? I can prepare your request.",
-    kicker: "Alpha Platinum concierge",
+    kicker: "Maria · AI concierge assistant",
     title: "Need help choosing?",
     message: "Maria can collect your vehicle request and prepare it clearly for the Alpha Platinum team.",
     stateReady: "Ready",
@@ -364,8 +372,8 @@ const mariaTranslations = {
     nameLabel: "Full name",
     vehicleLabel: "What vehicle are you looking for?",
     destinationLabel: "Destination",
-    budgetLabel: "Budget",
-    addressLabel: "Address / destination details",
+    budgetLabel: "Budget in USD",
+    addressLabel: "Destination city or port",
     mileageLabel: "Maximum mileage",
     timelineLabel: "Timeline",
     contactLabel: "Email or WhatsApp",
@@ -387,7 +395,7 @@ const mariaTranslations = {
     consentReply: "I can prepare the request, but I need your consent before Alpha Platinum / Rowtronic can contact you about it.",
     guardrailReply: "I do not want to guess on that. I can add your question to the buyer request and have the Alpha Platinum team follow up with the right answer.",
     readyReply: "You are in the right place. I will prepare this clearly for the Alpha Platinum team.",
-    checkoutReply: "Payments are completed through secure Alpha Platinum website checkout. I do not collect card details in chat.",
+    checkoutReply: "Send your request using email or WhatsApp. After the team confirms the scope and refund terms, use Stripe to pay the service fee with this Lead ID.",
     checkoutPendingReply: "The Premium Concierge payment link is being updated. Your buyer packet is ready, and the team can send the correct secure payment link.",
     resetReply: "Maria is reset. Tell me what vehicle you want to source.",
     voiceUnavailable: "Maria voice is being prepared. You can continue with the chat request.",
@@ -395,7 +403,7 @@ const mariaTranslations = {
         name: "May I have the buyer's full name first?",
         vehicle: "What vehicle should I help you find?",
         destination: "What destination country should I prepare this for?",
-        address: "Please add the street address, port, or destination details you want us to confirm.",
+        address: "Please add the destination city or port.",
         budget: "What budget range should I note in USD?",
         mileage: "What maximum mileage should I use for the search?",
         contact: "What email or WhatsApp should the team use for follow-up?",
@@ -438,7 +446,7 @@ const mariaTranslations = {
   es: {
     launcher: "Chat con Maria",
     nudge: "Necesitas ayuda? Puedo preparar tu solicitud.",
-    kicker: "Conserje Alpha Platinum",
+    kicker: "Maria · Asistente virtual con IA",
     title: "Necesitas ayuda?",
     message: "Maria puede recopilar tu solicitud de vehiculo y prepararla claramente para el equipo de Alpha Platinum.",
     stateReady: "Lista",
@@ -452,8 +460,8 @@ const mariaTranslations = {
     nameLabel: "Nombre completo",
     vehicleLabel: "Que vehiculo buscas?",
     destinationLabel: "Destino",
-    budgetLabel: "Presupuesto",
-    addressLabel: "Direccion / detalles de destino",
+    budgetLabel: "Presupuesto en USD",
+    addressLabel: "Ciudad o puerto de destino",
     mileageLabel: "Millaje maximo",
     timelineLabel: "Tiempo",
     contactLabel: "Email o WhatsApp",
@@ -475,7 +483,7 @@ const mariaTranslations = {
     consentReply: "Puedo preparar la solicitud, pero necesito tu consentimiento antes de que Alpha Platinum / Rowtronic pueda contactarte.",
     guardrailReply: "No quiero adivinar esa respuesta. Puedo agregar tu pregunta a la solicitud para que el equipo de Alpha Platinum responda correctamente.",
     readyReply: "Estas en el lugar correcto. Preparare esto claramente para el equipo de Alpha Platinum.",
-    checkoutReply: "Los pagos se completan por el checkout seguro de Alpha Platinum. No recopilo datos de tarjeta en el chat.",
+    checkoutReply: "Envía tu solicitud por correo o WhatsApp. Cuando el equipo confirme el alcance y las condiciones de reembolso, usa Stripe para pagar la tarifa con este ID.",
     checkoutPendingReply: "El enlace de pago de Concierge Premium se esta actualizando. Tu paquete de comprador esta listo y el equipo puede enviar el enlace seguro correcto.",
     resetReply: "Maria fue reiniciada. Dime que vehiculo quieres buscar.",
     voiceUnavailable: "La voz de Maria se esta preparando. Puedes continuar con la solicitud por chat.",
@@ -483,7 +491,7 @@ const mariaTranslations = {
         name: "Puedo tener el nombre completo del comprador?",
         vehicle: "Que vehiculo quieres que busque?",
         destination: "Para que pais de destino preparo esto?",
-        address: "Agrega la direccion, puerto o detalles de destino que debemos confirmar.",
+        address: "Indica la ciudad o el puerto de destino.",
         budget: "Que presupuesto en USD debo anotar?",
         mileage: "Que millaje maximo debo usar para la busqueda?",
         contact: "Que email o WhatsApp debe usar el equipo para seguimiento?",
@@ -620,7 +628,6 @@ const inventory = [
     model: "G 550",
     mileage: "8,950 mi",
     price: "Price on request",
-    region: "Georgia partner lane",
     port: "Savannah / Brunswick",
     status: "Verify",
     tier: "premium",
@@ -633,7 +640,6 @@ const inventory = [
     model: "911 Carrera",
     mileage: "14,200 mi",
     price: "Price on request",
-    region: "Georgia partner lane",
     port: "Savannah / Brunswick",
     status: "Verify",
     tier: "premium",
@@ -646,7 +652,6 @@ const inventory = [
     model: "M5 Competition",
     mileage: "22,100 mi",
     price: "Price on request",
-    region: "Georgia partner lane",
     port: "Savannah / Brunswick",
     status: "Verify",
     tier: "premium",
@@ -659,12 +664,11 @@ const inventory = [
     model: "Sport",
     mileage: "Under 15,000 mi",
     price: "Sourcing target",
-    region: "South Florida lane",
     port: "Miami / Port Everglades",
     status: "Source",
     tier: "premium",
     audioClip: "vehicle-range-rover-sport",
-    note: "South Florida target category for clients who want newer luxury SUVs."
+    note: "Target profile for buyers looking for a newer luxury SUV."
   },
   {
     year: 2023,
@@ -672,7 +676,6 @@ const inventory = [
     model: "Escalade",
     mileage: "Under 25,000 mi",
     price: "Sourcing target",
-    region: "Georgia + Florida",
     port: "Client destination",
     status: "Source",
     tier: "premium",
@@ -685,7 +688,6 @@ const inventory = [
     model: "LX 600",
     mileage: "Under 30,000 mi",
     price: "Sourcing target",
-    region: "Georgia + Florida",
     port: "Client destination",
     status: "Source",
     tier: "premium",
@@ -715,6 +717,11 @@ const feeAmount = document.querySelector("#feeAmount");
 const feeLabel = document.querySelector("#feeLabel");
 const tierReason = document.querySelector("#tierReason");
 const formNote = document.querySelector("#formNote");
+const intakeHandoff = document.querySelector("#intakeHandoff");
+const intakeDraft = document.querySelector("#intakeDraft");
+const intakeEmail = document.querySelector("#intakeEmail");
+const intakeCheckout = document.querySelector("#intakeCheckout");
+const requestEmail = "rowtronicconsulting@gmail.com";
 const languageToggle = document.querySelector(".language-toggle");
 const atlWidgetLabel = document.querySelector("#atlWidgetLabel");
 const atlTimeLabel = document.querySelector("#atlTimeLabel");
@@ -773,6 +780,9 @@ let mariaAudioClip = "welcome";
 let mariaAudioAvailable = false;
 let mariaPreparedSummary = "";
 let mariaEmailStatusKey = "";
+let mariaReturnFocus = null;
+let intakeLeadId = "";
+let preparedIntakeTier = "";
 
 const mariaStepOrder = ["name", "vehicle", "destination", "address", "mileage", "contact", "question", "confirm", "consent"];
 
@@ -879,7 +889,7 @@ function updateAtlantaClock() {
 
 function updateAtlantaWeatherText() {
   if (!atlWeatherData) {
-    atlWeather.textContent = t().atlWidget.loadingWeather;
+    atlWeather.textContent = t().atlWidget.unavailable;
     return;
   }
 
@@ -910,7 +920,6 @@ function renderVehicleCards(vehicles, startIndex, badgeLabel, requestNoteBuilder
     return `
     <article class="vehicle-card">
       <div class="vehicle-visual" aria-hidden="true">
-        <span>${vehicle.region}</span>
         <strong>${badgeLabel}</strong>
       </div>
       <div class="vehicle-body">
@@ -1043,7 +1052,7 @@ function createMariaLeadId() {
     month: "2-digit",
     day: "2-digit"
   }).format(new Date()).replace(/-/g, "");
-  const sequence = String(Math.floor(Math.random() * 9000) + 1000);
+  const sequence = Array.from(crypto.getRandomValues(new Uint8Array(6)), (byte) => byte.toString(16).padStart(2, "0")).join("");
   return `APAB-${datePart}-${sequence}`;
 }
 
@@ -1308,7 +1317,7 @@ function buildMariaLeadSummary(data, tier) {
     `Lead ID: ${currentMariaLeadId}`,
     `Buyer: ${data.name || "[missing]"}`,
     `Contact: ${data.contact || "[missing]"}`,
-    `Address / destination details: ${data.address || "[missing]"}`,
+    `Destination city or port: ${data.address || "[missing]"}`,
     `Vehicle: ${data.vehicle || "[missing]"}`,
     `Destination: ${data.destination || "[missing]"}`,
     `Budget: ${data.budget || "[missing]"}`,
@@ -1339,7 +1348,7 @@ function buildStripeCheckoutUrl(tier, { leadId = "", email = "" } = {}) {
 }
 
 function updateMariaHandoffLinks(summary) {
-  const recipient = "rowtronicconsulting@gmail.com";
+  const recipient = requestEmail;
   const subject = `Alpha Platinum Maria Lead ${currentMariaLeadId}`;
   const body = summary.replace(/\r?\n/g, "\r\n");
   const gmailUrl = new URL("https://mail.google.com/mail/");
@@ -1376,6 +1385,7 @@ async function copyMariaEmailRequest() {
 function setMariaHandoffVisible(visible) {
   mariaHandoffActions.classList.toggle("is-visible", visible);
   mariaHandoffActions.setAttribute("aria-hidden", String(!visible));
+  mariaLeadId.closest("p").hidden = !visible;
   if (!visible) {
     mariaPreparedSummary = "";
     mariaEmailOptions.hidden = true;
@@ -1387,41 +1397,8 @@ function setMariaHandoffVisible(visible) {
   }
 }
 
-function parseMariaAmount(value) {
-  if (!value) return 0;
-  const normalized = String(value).toLowerCase().replace(/,/g, "");
-  const match = normalized.match(/\$?\s*(\d+(?:\.\d+)?)\s*(k|000)?/);
-  if (!match) return 0;
-  const number = Number(match[1]);
-  return match[2] === "k" || match[2] === "000" ? number * 1000 : number;
-}
-
-function getMariaYear(text) {
-  const match = String(text || "").match(/\b(20[1-3]\d|19[8-9]\d)\b/);
-  return match ? Number(match[1]) : 0;
-}
-
-function isMariaLowMileage(value) {
-  const text = String(value || "").toLowerCase();
-  if (/under|less|below|fewer|<=/.test(text) && parseMariaAmount(text) <= 25000) return true;
-  const number = parseMariaAmount(text);
-  return number > 0 && number <= 25000;
-}
-
 function mariaLikelyTier(data) {
-  const vehicle = `${data.get("vehicle") || ""}`.toLowerCase();
-  const destination = `${data.get("destination") || ""}`.trim().toLowerCase();
-  const budget = parseMariaAmount(data.get("budget"));
-  const year = getMariaYear(data.get("vehicle"));
-  const mileage = data.get("mileage") || "";
-  const domesticDestinations = ["", "us", "usa", "u.s.", "u.s.a.", "united states", "united states of america"];
-
-  if (budget > 0) return budget >= 35000 ? "premium" : "standard";
-  if (!domesticDestinations.includes(destination)) return "premium";
-  if (premiumModelTerms.some((term) => vehicle.includes(term))) return "premium";
-  if (vehicleMakes.some((item) => item.premium && vehicle.includes(item.make.toLowerCase()))) return "premium";
-  if (year >= 2023 && budget >= 35000 && isMariaLowMileage(mileage)) return "premium";
-  return "standard";
+  return getBudgetMinimum(data.get("budget")) >= 35000 ? "premium" : "standard";
 }
 
 function mariaHasSensitiveQuestion(question) {
@@ -1525,7 +1502,7 @@ function setMariaCheckout(tier, muted = false) {
     leadId: currentMariaLeadId,
     email: mariaField("contact")?.value || ""
   }));
-  mariaFeeLane.textContent = `${premium ? copy.premiumConcierge : copy.standardConcierge} - concierge service fee only`;
+  mariaFeeLane.textContent = copy.selects.tierOptions[premium ? 1 : 0];
   mariaFeeAmount.textContent = premium ? "$1,499" : "$699";
   mariaCheckoutButton.dataset.tier = tier;
   mariaCheckoutButton.disabled = muted || !checkoutReady;
@@ -1643,6 +1620,7 @@ function scheduleMariaNudge() {
 }
 
 function openMariaWidget(vehicle = null, shouldSpeak = false) {
+  mariaReturnFocus = document.activeElement;
   mariaHasEngaged = true;
   hideMariaNudge();
   if (vehicle) startFreshMariaPacket();
@@ -1670,6 +1648,7 @@ function openMariaWidget(vehicle = null, shouldSpeak = false) {
   mariaPopover.setAttribute("aria-hidden", "false");
   mariaLauncher.style.display = "none";
   setMariaStep(stepIndexForMariaStep(firstIncompleteMariaStep()));
+  mariaClose.focus();
   if (shouldSpeak) speakMariaGreeting(vehicle);
 }
 
@@ -1678,7 +1657,13 @@ function closeMariaWidget() {
   document.body.classList.remove("maria-open");
   mariaPopover.setAttribute("aria-hidden", "true");
   mariaLauncher.style.display = "";
+  mariaAudioPlayer?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (mariaReturnFocus?.isConnected && mariaReturnFocus.getClientRects().length) {
+    mariaReturnFocus.focus();
+  } else {
+    mariaLauncher.focus();
+  }
 }
 
 function applyMariaVoiceAvailability() {
@@ -1689,6 +1674,13 @@ function prepareMariaRequest() {
   const copy = mariaCopy();
   const data = new FormData(mariaWidgetForm);
   const packet = getMariaWidgetData();
+  const firstMissingDetail = mariaStepOrder.find((step) =>
+    step !== "confirm" && step !== "consent" && !isMariaStepComplete(step, packet)
+  );
+  if (firstMissingDetail) {
+    setMariaStep(stepIndexForMariaStep(firstMissingDetail));
+    return;
+  }
   const tier = mariaLikelyTier(data);
   const tierLabel = mariaTierLabel(tier);
   const fee = mariaTierFee(tier);
@@ -1745,14 +1737,16 @@ function updateTierFromVehicle() {
 
 function resetIntakeForm() {
   intakeForm.reset();
+  intakeLeadId = "";
+  clearIntakeHandoff();
   renderModels("");
   customColorWrap.classList.add("hidden-field");
   customColorInput.required = false;
   setTier("standard", t().tierDefault);
-  formNote.textContent = "";
 }
 
 function requestVehicle(index, requestNote = "") {
+  clearIntakeHandoff();
   const vehicle = requestNote ? { ...inventory[index], requestNote } : inventory[index];
   vehicleYearSelect.value = String(vehicle.year);
   vehicleMakeSelect.value = vehicle.make;
@@ -1760,6 +1754,28 @@ function requestVehicle(index, requestNote = "") {
   vehicleModelInput.value = vehicle.model;
   setTier(vehicle.tier, t().tierShowroom);
   openMariaWidget(vehicle, false);
+}
+
+function clearIntakeHandoff() {
+  preparedIntakeTier = "";
+  intakeHandoff.hidden = true;
+  intakeDraft.value = "";
+  formNote.textContent = "";
+  intakeEmail.removeAttribute("href");
+  intakeCheckout.removeAttribute("href");
+  intakeCheckout.hidden = true;
+}
+
+function applyIntakeHandoffLanguage() {
+  const copy = t().intakeHandoff;
+  setText("#intakeHandoffTitle", copy.title);
+  setText("#intakeDraftLabel", copy.draft);
+  intakeEmail.textContent = copy.email;
+  intakeCheckout.textContent = copy.checkout;
+  if (preparedIntakeTier) {
+    formNote.textContent = copy.prepared(intakeLeadId);
+    setText("#intakePaymentNote", copy[preparedIntakeTier]);
+  }
 }
 
 function buildLeadSummary(data, leadId = "") {
@@ -1801,6 +1817,9 @@ weeklyGrid.addEventListener("click", (event) => {
 mariaLauncher.addEventListener("click", () => openMariaWidget(null, false));
 mariaNudge.addEventListener("click", () => openMariaWidget(null, false));
 mariaClose.addEventListener("click", closeMariaWidget);
+mariaPopover.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMariaWidget();
+});
 mariaReset.addEventListener("click", resetMariaWidget);
 mariaSpeak.addEventListener("click", () => playMariaAudio());
 mariaBack.addEventListener("click", () => setMariaStep(mariaStepIndex - 1));
@@ -1881,6 +1900,8 @@ function applyMariaLanguage() {
   setText("#mariaConfirmTitle", copy.confirmTitle);
   setText("#mariaConfirmLabel", copy.confirmLabel);
   setText("#mariaConsentLabel", copy.consentLabel);
+  setText("#mariaPrivacyLink", t().privacyNotice);
+  setText("#mariaTermsLink", t().termsOfUse);
   setText("#mariaPrepare", copy.prepareButton);
   setText("#mariaMainIntake", copy.mainIntake);
   setText("#mariaSpeak", copy.speak);
@@ -1888,6 +1909,7 @@ function applyMariaLanguage() {
   setText("#mariaNext", mariaStepIndex === mariaStepOrder.length - 1 ? copy.prepareButton : copy.next);
   setText("#mariaReset", copy.reset);
   const activeCheckoutTier = mariaCheckoutButton.dataset.tier;
+  if (activeCheckoutTier) setText("#mariaFeeLane", t().selects.tierOptions[activeCheckoutTier === "premium" ? 1 : 0]);
   setText(
     "#mariaCheckoutButton",
     activeCheckoutTier && !buildStripeCheckoutUrl(activeCheckoutTier, {
@@ -1921,7 +1943,8 @@ function applyMariaLanguage() {
   setPlaceholder("#mariaVehicle", currentLanguage === "es" ? "2024 Mercedes-Benz G-Class" : "2024 Mercedes-Benz G-Class");
   setPlaceholder("#mariaDestination", currentLanguage === "es" ? "Jamaica" : "Jamaica");
   setPlaceholder("#mariaAddress", currentLanguage === "es" ? "Kingston, Jamaica" : "Kingston, Jamaica");
-  setPlaceholder("#mariaBudget", "$75,000");
+  setOptionText(mariaField("budget"), 0, t().selects.budget);
+  setOptionText(mariaField("budget"), 4, currentLanguage === "es" ? "$120,000+ · revisión del equipo" : "$120,000+ team review");
   setPlaceholder("#mariaMileage", currentLanguage === "es" ? "Menos de 25,000 mi" : "Under 25,000 mi");
   setPlaceholder("#mariaContact", "name@example.com");
   setPlaceholder("#mariaQuestion", currentLanguage === "es" ? "Version, color, envio, tiempo..." : "Trim, color, shipping needs, timing...");
@@ -1954,7 +1977,6 @@ function applyLanguage(lang) {
   atlWeatherLabel.textContent = copy.atlWidget.weather;
   atlStatusLabel.textContent = copy.atlWidget.status;
   atlStatus.textContent = copy.atlWidget.statusText;
-  if (!atlWeatherData) atlWeather.textContent = copy.atlWidget.loadingWeather;
   updateAtlantaClock();
   updateAtlantaWeatherText();
   setText("#showroomEyebrow", copy.showroomEyebrow);
@@ -2025,6 +2047,7 @@ function applyLanguage(lang) {
   setOptionText(vehicleYearSelect, 0, copy.selects.year);
   setOptionText(vehicleMakeSelect, 0, copy.selects.make);
   setOptionText(budgetSelect, 0, copy.selects.budget);
+  setOptionText(budgetSelect, 4, lang === "es" ? "$120,000+ · revisión del equipo" : "$120,000+ team review");
   setOptionText(maxMileageSelect, 0, copy.selects.mileage);
   setOptionText(vehicleColorSelect, 0, copy.selects.color);
   setOptionText(timelineSelect, 0, copy.selects.timeline);
@@ -2034,14 +2057,14 @@ function applyLanguage(lang) {
   setText(".eligibility-panel legend", copy.eligibilityLegend);
   setText("#tierLabel", copy.labels.tier);
   setAllText(".eligibility-panel .check-row span", [copy.eligibilityAge, copy.eligibilityBank, copy.eligibilityId, copy.eligibilityPrivacy]);
-  setText(".eligibility-panel p", copy.eligibilityNote);
+  setText("#eligibilityNote", copy.eligibilityNote);
   setText("#legalReviewLabel", copy.legalReview);
   setText("#privacyNoticeLink", copy.privacyNotice);
   setText("#termsLink", copy.termsOfUse);
-  setText(".form-actions .button", copy.startIntake);
+  setText("#intakePrepare", copy.startIntake);
   setText("#intakeResetTab", copy.resetIntake);
   intakeResetTab.setAttribute("aria-label", copy.resetIntake);
-  if (formNote.textContent) formNote.textContent = copy.formDemo;
+  applyIntakeHandoffLanguage();
   applyMariaLanguage();
 
   const contactParagraphs = document.querySelectorAll(".contact-card p:not(.eyebrow)");
@@ -2065,36 +2088,52 @@ languageToggle.addEventListener("click", (event) => {
   applyLanguage(requestedLanguage || (currentLanguage === "en" ? "es" : "en"));
 });
 
+intakeForm.addEventListener("input", (event) => {
+  if (!intakeHandoff.contains(event.target)) clearIntakeHandoff();
+});
+
 intakeForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(intakeForm);
   const result = evaluateTier();
   setTier(result.tier, result.reason);
   data.set("tier", result.tier);
-  const tier = result.tier;
-  const leadId = createMariaLeadId();
-  const checkoutUrl = buildStripeCheckoutUrl(tier, {
-    leadId,
+  intakeLeadId ||= createMariaLeadId();
+  const checkoutUrl = buildStripeCheckoutUrl(result.tier, {
+    leadId: intakeLeadId,
     email: data.get("email") || ""
   });
-  const summary = buildLeadSummary(data, leadId);
+  const summary = buildLeadSummary(data, intakeLeadId);
+  const subject = encodeURIComponent(`Alpha Platinum intake ${intakeLeadId}`);
+  const body = encodeURIComponent(summary.replace(/\r?\n/g, "\r\n"));
+  intakeDraft.value = summary;
+  intakeEmail.href = `mailto:${requestEmail}?subject=${subject}&body=${body}`;
 
-  console.info(summary);
-
+  intakeCheckout.hidden = !checkoutUrl;
   if (checkoutUrl) {
-    window.location.href = checkoutUrl;
-    return;
+    intakeCheckout.href = checkoutUrl;
+  } else {
+    intakeCheckout.removeAttribute("href");
   }
 
-  formNote.textContent = `${t().formDemo} ${t().checkoutReferenceNote(leadId)}`;
+  preparedIntakeTier = result.tier;
+  applyIntakeHandoffLanguage();
+  intakeHandoff.hidden = false;
+  document.querySelector("#intakeHandoffTitle").focus();
 });
 
 renderCountries();
 renderMakes();
 renderColors();
+for (const option of Array.from(budgetSelect.options).slice(1)) {
+  const budgetOption = option.cloneNode(true);
+  budgetOption.value = option.value;
+  mariaField("budget").append(budgetOption);
+}
 renderInventory();
 mariaLeadId.textContent = currentMariaLeadId;
 applyLanguage("en");
+document.querySelector("#intakePrepare").disabled = false;
 updateAtlantaClock();
 fetchAtlantaWeather();
 if ("speechSynthesis" in window) {

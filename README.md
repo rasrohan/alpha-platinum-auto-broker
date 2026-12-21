@@ -43,10 +43,9 @@ Email delivery boundary: these are visitor-sent drafts, not automatic email deli
 - Operations Manager: Lance Johnson
 - Cell: 518-698-7516
 
-## Prospective Dealer / Inventory Leads
+## Sourcing Regions
 
-- Georgia lane: current early sourcing relationship through EJ / Gravity Motor Cars context.
-- South Florida lane: Fort Lauderdale Collection, Pompano Beach, FL. Public site presents luxury and exotic inventory categories including Aston Martin, Bentley, Bugatti, Ferrari, Lamborghini, Land Rover, Lexus, Maserati, Mercedes-Benz, Porsche, and Rolls Royce. Treat as a prospective relationship to pursue, not a public partner claim until permission or an agreement exists.
+Georgia is the current sourcing focus. South Florida expansion is under development. Keep dealer prospect research and relationship evidence in the private operating file.
 
 ## Run Locally
 
@@ -88,7 +87,7 @@ Edit the `inventory` array in `app.js`. Each vehicle card is generated from that
 
 ## Weekly Sourcing Spotlight
 
-Use the first three vehicles in the `inventory` array in `app.js` for the weekly 7-day spotlight row. Use the remaining vehicles for the standard Featured Sourcing Opportunities row. Use `EJ Weekly Sourcing Target Template.md` to collect the weekly vehicle details before updating the site.
+The first three vehicles in the `inventory` array in `app.js` populate Featured Sourcing Targets. The remaining vehicles populate Featured Sourcing Opportunities. Use `EJ Weekly Sourcing Target Template.md` when collecting refreshed vehicle details.
 
 Keep the weekly spotlight compliant:
 
@@ -201,4 +200,6 @@ const STRIPE_CHECKOUT_URLS = {
 };
 ```
 
-For production, route form data to a backend or form service before sending the buyer to Stripe.
+The full intake prepares a buyer-sent email and presents checkout separately. Both use the same APAB Lead ID. A staff member can match the received email to the Stripe record during manual review. Production automation still requires a durable lead store and verified payment confirmation.
+
+The local `refunds.draft.html` is a review copy. When the policy is approved, publish it as `refunds.html`, link it from the fee area, Terms, footer, and payment instructions, and align Stripe’s wording with the approved policy.

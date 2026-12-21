@@ -826,6 +826,30 @@ textarea:focus {
   font-size: 0.92rem;
 }
 
+.intake-handoff {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.intake-handoff h3 {
+  margin: 0 0 8px;
+}
+
+.intake-handoff label {
+  margin-top: 12px;
+}
+
+.intake-handoff textarea {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#intakeCheckout[hidden],
+.maria-lead-id[hidden] {
+  display: none;
+}
+
 .marie-bridge {
   background: #090b0d;
   border-bottom: 1px solid var(--line);
