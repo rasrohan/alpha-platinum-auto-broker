@@ -832,6 +832,24 @@ textarea:focus {
   border-top: 1px solid var(--line);
 }
 
+.checkout-refund-note {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.checkout-refund-note p {
+  margin: 0 0 6px;
+}
+
+.refund-policy-link {
+  color: var(--platinum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .intake-handoff h3 {
   margin: 0 0 8px;
 }

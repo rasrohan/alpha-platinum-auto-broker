@@ -43,6 +43,9 @@ const translations = {
     metaDescription: "Alpha Platinum Auto Broker helps buyers source premium U.S. vehicles, with a focus on Georgia and expansion into South Florida under development.",
     brandSmall: "Auto Broker",
     nav: ["Showroom", "Custom Sourcing", "Process", "Standards", "About", "Contact"],
+    refundPolicy: "Refund Policy",
+    refundPolicyNewTab: "Refund Policy (opens in a new tab)",
+    refundSummary: "Concierge fee refunds: 70% if we cannot present a qualifying vehicle by the end of the agreed search period due to availability. 50% if you cancel during active sourcing before accepting a qualifying match or authorizing dealer handoff.",
     heroEyebrow: "Rowtronic LLC DBA",
     heroCopy: "A vehicle sourcing concierge and virtual showroom for buyers seeking premium U.S. vehicles. Our sourcing focus is Georgia, with expansion into South Florida under development.",
     browseShowroom: "Browse Showroom",
@@ -200,6 +203,9 @@ const translations = {
     metaDescription: "Alpha Platinum Auto Broker ayuda a localizar vehículos premium de EE. UU. con enfoque en Georgia y planes de expansión al sur de Florida.",
     brandSmall: "Auto Broker",
     nav: ["Showroom", "Búsqueda Personalizada", "Proceso", "Estándares", "Acerca", "Contacto"],
+    refundPolicy: "Política de reembolsos",
+    refundPolicyNewTab: "Política de reembolsos (se abre en otra pestaña)",
+    refundSummary: "Reembolsos de la tarifa de conserjería: 70% si no podemos presentar un vehículo que cumpla los criterios antes de que venza el plazo acordado por falta de disponibilidad. 50% si cancelas durante la búsqueda activa antes de aceptar un vehículo que cumpla los criterios o autorizar la remisión al concesionario.",
     heroEyebrow: "Rowtronic LLC DBA",
     heroCopy: "Sala de exhibición virtual y servicio de búsqueda de vehículos premium de EE. UU. Nos enfocamos en Georgia y exploramos opciones en el sur de Florida.",
     browseShowroom: "Ver Showroom",
@@ -1965,7 +1971,14 @@ function applyLanguage(lang) {
   document.querySelector('meta[name="description"]')?.setAttribute("content", copy.metaDescription);
 
   setText(".brand small", copy.brandSmall);
-  setAllText(".nav a", copy.nav);
+  setAllText(".nav a[href^='#']", copy.nav);
+  document.querySelectorAll("[data-refund-link]").forEach((link) => {
+    link.textContent = link.target === "_blank" ? copy.refundPolicyNewTab : copy.refundPolicy;
+    link.href = lang === "es" ? "refunds.html#es" : "refunds.html";
+  });
+  document.querySelectorAll("[data-refund-summary]").forEach((summary) => {
+    summary.textContent = copy.refundSummary;
+  });
   setText(".hero .eyebrow", copy.heroEyebrow);
   setText(".hero-copy", copy.heroCopy);
   setText(".hero-actions .primary", copy.browseShowroom);

@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" href="alpha-platinum-mark.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="showroom-hero.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=launch-review-1">
+  <link rel="stylesheet" href="styles.css?v=refund-policy-1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -40,6 +40,7 @@
       <a href="#standards">Standards</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="refunds.html" data-refund-link>Refund Policy</a>
     </nav>
     <button class="language-toggle" type="button" aria-label="Language toggle">
       <span class="active" data-lang="en">EN</span>
@@ -146,6 +147,7 @@
           </div>
           <strong id="feeAmount">$699</strong>
         </div>
+        <p><a class="refund-policy-link" href="refunds.html" data-refund-link target="_blank" rel="noopener">Refund Policy (opens in a new tab)</a></p>
       </div>
 
       <form class="intake-form" id="intakeForm">
@@ -280,6 +282,10 @@
           <p id="formNote" role="status"></p>
           <label for="intakeDraft" id="intakeDraftLabel">Request draft</label>
           <textarea id="intakeDraft" rows="6" readonly></textarea>
+          <div class="checkout-refund-note">
+            <p data-refund-summary>Concierge fee refunds: 70% if we cannot present a qualifying vehicle by the end of the agreed search period due to availability. 50% if you cancel during active sourcing before accepting a qualifying match or authorizing dealer handoff.</p>
+            <a class="refund-policy-link" href="refunds.html" data-refund-link target="_blank" rel="noopener">Refund Policy (opens in a new tab)</a>
+          </div>
           <div class="form-actions">
             <a class="button secondary" id="intakeEmail">Open email draft</a>
             <a class="button secondary" id="intakeCheckout" hidden>Continue to Stripe</a>
@@ -443,6 +449,10 @@
         <div class="maria-checkout-preview" id="mariaCheckoutPreview">
           <span id="mariaFeeLane">Premium Concierge Service</span>
           <strong id="mariaFeeAmount">$1,499</strong>
+          <div class="checkout-refund-note">
+            <p data-refund-summary>Concierge fee refunds: 70% if we cannot present a qualifying vehicle by the end of the agreed search period due to availability. 50% if you cancel during active sourcing before accepting a qualifying match or authorizing dealer handoff.</p>
+            <a class="refund-policy-link" href="refunds.html" data-refund-link target="_blank" rel="noopener">Refund Policy (opens in a new tab)</a>
+          </div>
           <button class="button secondary full" id="mariaCheckoutButton" type="button">Continue to secure website checkout</button>
           <small id="mariaPaymentNote">This is the concierge service fee only. It does not include vehicle price, shipping, taxes, customs, title, dealer, or export costs. Maria does not collect card details in chat.</small>
         </div>
@@ -478,11 +488,12 @@
     <nav class="footer-links" aria-label="Legal and accessibility">
       <a href="privacy.html">Privacy Notice</a>
       <a href="terms.html">Terms of Use</a>
+      <a href="refunds.html" data-refund-link>Refund Policy</a>
       <a href="accessibility.html">Accessibility</a>
       <a href="mailto:rowtronicconsulting@gmail.com?subject=Alpha%20Platinum%20Website%20Support">Website Support</a>
     </nav>
   </footer>
 
-  <script src="app.js?v=premium-checkout-1499"></script>
+  <script src="app.js?v=refund-policy-1"></script>
 </body>
 </html>

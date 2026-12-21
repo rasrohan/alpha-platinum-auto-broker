@@ -202,4 +202,4 @@ const STRIPE_CHECKOUT_URLS = {
 
 The full intake prepares a buyer-sent email and presents checkout separately. Both use the same APAB Lead ID. A staff member can match the received email to the Stripe record during manual review. Production automation still requires a durable lead store and verified payment confirmation.
 
-The local `refunds.draft.html` is a review copy. When the policy is approved, publish it as `refunds.html`, link it from the fee area, Terms, footer, and payment instructions, and align Stripe’s wording with the approved policy.
+The Refund Policy is at `refunds.html`. The main intake and Maria display the two refund terms and link to the full policy before Stripe. For direct Payment Link visitors, Stripe can also require acceptance of the business terms when the Terms URL is set in Stripe Public details. See [Stripe’s Payment Link terms settings](https://docs.stripe.com/payment-links/customize#collect-agreement-to-your-terms-of-service).
