@@ -32,7 +32,7 @@ July 16 update: removed the public Maria explainer and visible protocol language
 
 Later list: consider replacing the simple EN/ES toggle with a compact dropdown language selector that can support English, Spanish, Arabic, French, German, Portuguese, and other buyer-market languages.
 
-September 4 update: added a compact Weekly Sourcing Spotlight lane using the top three showroom cards, followed by three Featured Sourcing Opportunities. Public cards must stay framed as target specs, not owned inventory, with dealer availability and final pricing verified during the dealer sales team review.
+September 4 update: added a Weekly Sourcing Spotlight followed by three Featured Sourcing Opportunities. The weekly cards now have their own editable list in `featured-targets.js`.
 
 September 6 update: replaced the single email handoff link with an Email request chooser. Buyers can open a Gmail draft, open their configured email app, or copy/review the complete request. EN/ES instructions clarify that the visitor reviews the draft and presses Send in their email service. Clipboard denial reveals selectable request text. Editing or resetting the packet clears the old handoff links. WhatsApp continues to use +1 (678) 387-0355; Lance's listed operations cell remains +1 (518) 698-7516.
 
@@ -81,20 +81,18 @@ Upload the contents of this folder to that repo, then enable GitHub Pages from:
 Settings -> Pages -> Deploy from a branch -> main -> /root
 ```
 
-## Update Inventory
+## Update Showroom Opportunities
 
-Edit the `inventory` array in `app.js`. Each vehicle card is generated from that list.
+Edit the `sourcingOpportunities` array in `app.js` to update the lower showroom grid.
 
 ## Weekly Sourcing Spotlight
 
-The first three vehicles in the `inventory` array in `app.js` populate Featured Sourcing Targets. The remaining vehicles populate Featured Sourcing Opportunities. Use `EJ Weekly Sourcing Target Template.md` when collecting refreshed vehicle details.
+Replace any of the three entries in [`featured-targets.js`](featured-targets.js) to update the Featured Sourcing Targets. Each card displays a **Sourcing Example** badge and passes the selected vehicle and target mileage to Maria. Use `EJ Weekly Sourcing Target Template.md` to collect the details for each refresh.
 
-Keep the weekly spotlight compliant:
-
-- verify the vehicle/source status before it goes live
-- present the vehicle as a representative sourcing target, not owned inventory
-- keep pricing subject to dealer sales team review and prior sale
-- if the unit sells mid-week, update the badge/copy to Recently Sourced or swap in a new verified target
+1. Keep three entries. For each, enter the year, make, model with trim, numeric maximum mileage, and a one-sentence note in English and Spanish. Use a year and make from the intake dropdowns so both the intake form and Maria can prefill them.
+2. Describe the specification a buyer could ask us to find. The selling dealer confirms availability and final pricing for any match.
+3. Increase `featured-targets.js?v=1` in `index.html` to the next version number. Publish both files together to refresh the public cards.
+4. Check all three cards on the live site in EN and ES. Open each card’s request button and verify that Maria displays the correct vehicle and mileage.
 
 ## Intake Eligibility
 

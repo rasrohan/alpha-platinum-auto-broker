@@ -65,8 +65,10 @@ const translations = {
     opportunityEyebrow: "Curated Sourcing Opportunities",
     showroomDisclaimer: "The showroom displays example specifications for your search. The selling dealer confirms availability, pricing, and the VIN of any vehicle offered.",
     weeklyTitle: "Featured Sourcing Targets",
-    weeklyCopy: "Examples of vehicles we can search for on request. The selling dealer confirms current availability and pricing.",
-    weeklyBadge: "Featured Sourcing Target",
+    weeklyCopy: "These examples show the kinds of vehicles we can search for on request. The selling dealer confirms availability and final pricing for any match.",
+    weeklyBadge: "Sourcing Example",
+    weeklyMileage: "Target maximum mileage",
+    weeklyRequest: "Request a Similar Vehicle",
     weeklyMariaNote: (vehicle) => `I am interested in sourcing a ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
     aboutEyebrow: "Built From Real Service Experience",
     aboutTitle: "A concierge desk for serious vehicle buyers",
@@ -225,8 +227,10 @@ const translations = {
     opportunityEyebrow: "Oportunidades Curadas",
     showroomDisclaimer: "La sala de exhibición muestra ejemplos de especificaciones para tu búsqueda. El concesionario vendedor confirma la disponibilidad, el precio y el VIN de cada vehículo ofrecido.",
     weeklyTitle: "Vehículos destacados para tu búsqueda",
-    weeklyCopy: "Ejemplos de vehículos que podemos buscar por encargo. El concesionario vendedor confirma la disponibilidad y el precio.",
-    weeklyBadge: "Objetivo de búsqueda destacado",
+    weeklyCopy: "Estos ejemplos muestran los tipos de vehículos que podemos buscar por encargo. El concesionario vendedor confirma la disponibilidad y el precio final de cada opción.",
+    weeklyBadge: "Ejemplo de búsqueda",
+    weeklyMileage: "Millaje máximo objetivo",
+    weeklyRequest: "Solicitar un vehículo similar",
     weeklyMariaNote: (vehicle) => `Me interesa buscar un ${vehicle.year} ${vehicle.make} ${vehicle.model}.`,
     aboutEyebrow: "Construido Desde Experiencia Real de Servicio",
     aboutTitle: "Un escritorio conserje para compradores serios",
@@ -627,43 +631,28 @@ const vehicleColors = [
   "Beige", "Gold", "Orange", "Yellow", "Purple", "Matte Black", "Satin Gray", "Two-tone", "Flexible", "Other / write in"
 ];
 
-const inventory = [
-  {
-    year: 2023,
-    make: "Mercedes-Benz",
-    model: "G 550",
-    mileage: "8,950 mi",
-    price: "Price on request",
-    port: "Savannah / Brunswick",
-    status: "Verify",
+const featuredVehicleAudio = new Map([
+  ["2023 Mercedes-Benz G 550", "vehicle-g550"],
+  ["2022 Porsche 911 Carrera", "vehicle-porsche-911"],
+  ["2021 BMW M5 Competition", "vehicle-bmw-m5"]
+]);
+
+const featuredTargets = (window.featuredSourcingTargets ?? [])
+  .filter((target) => Number.isInteger(target?.year)
+    && typeof target.make === "string" && target.make.trim()
+    && typeof target.model === "string" && target.model.trim()
+    && Number.isInteger(target.maxMileage) && target.maxMileage > 0
+    && typeof target.note?.en === "string" && target.note.en.trim()
+    && typeof target.note?.es === "string" && target.note.es.trim())
+  .slice(0, 3)
+  .map((target) => ({
+    ...target,
+    mileage: `${target.maxMileage.toLocaleString("en-US")} mi`,
     tier: "premium",
-    audioClip: "vehicle-g550",
-    note: "Luxury SUV target for export-minded buyers. Dealer identity released after verified inquiry."
-  },
-  {
-    year: 2022,
-    make: "Porsche",
-    model: "911 Carrera",
-    mileage: "14,200 mi",
-    price: "Price on request",
-    port: "Savannah / Brunswick",
-    status: "Verify",
-    tier: "premium",
-    audioClip: "vehicle-porsche-911",
-    note: "Sports coupe target spec. Availability and final pricing confirmed through licensed selling dealer."
-  },
-  {
-    year: 2021,
-    make: "BMW",
-    model: "M5 Competition",
-    mileage: "22,100 mi",
-    price: "Price on request",
-    port: "Savannah / Brunswick",
-    status: "Verify",
-    tier: "premium",
-    audioClip: "vehicle-bmw-m5",
-    note: "Performance sedan target for clients seeking clean, high-spec U.S. inventory."
-  },
+    audioClip: featuredVehicleAudio.get(`${target.year} ${target.make} ${target.model}`)
+  }));
+
+const sourcingOpportunities = [
   {
     year: 2024,
     make: "Range Rover",
@@ -918,30 +907,34 @@ async function fetchAtlantaWeather() {
   }
 }
 
-function renderVehicleCards(vehicles, startIndex, badgeLabel, requestNoteBuilder = null) {
-  const copy = t().inventoryLabels;
+function renderVehicleCards(vehicles, featured = false) {
+  const copy = t();
+  const labels = copy.inventoryLabels;
   return vehicles.map((vehicle, index) => {
-    const inventoryIndex = startIndex + index;
-    const requestNote = requestNoteBuilder ? ` data-request-note="${escapeHtml(requestNoteBuilder(vehicle))}"` : "";
+    const badge = featured ? copy.weeklyBadge : labels.targetBadge;
+    const mileageLabel = featured ? copy.weeklyMileage : labels.mileage;
+    const requestLabel = featured ? copy.weeklyRequest : labels.request;
+    const note = featured ? vehicle.note[currentLanguage] : vehicle.note;
+    const opportunitySpecs = featured ? "" : `
+          <div>${labels.price}<strong>${escapeHtml(vehicle.price)}</strong></div>
+          <div>${labels.port}<strong>${escapeHtml(vehicle.port)}</strong></div>
+          <div>${labels.tier}<strong>${vehicle.tier === "premium" ? labels.premium : labels.standard}</strong></div>`;
     return `
     <article class="vehicle-card">
-      <div class="vehicle-visual" aria-hidden="true">
-        <strong>${badgeLabel}</strong>
+      <div class="vehicle-visual">
+        <strong>${badge}</strong>
       </div>
       <div class="vehicle-body">
         <div class="vehicle-title">
-          <h3>${vehicle.year} ${vehicle.make} ${vehicle.model}</h3>
-          <span class="status">${vehicle.status === "Verify" ? copy.verify : copy.source}</span>
+          <h3>${escapeHtml(`${vehicle.year} ${vehicle.make} ${vehicle.model}`)}</h3>
+          ${featured ? "" : `<span class="status">${vehicle.status === "Verify" ? labels.verify : labels.source}</span>`}
         </div>
         <div class="spec-list">
-          <div>${copy.mileage}<strong>${vehicle.mileage}</strong></div>
-          <div>${copy.price}<strong>${vehicle.price}</strong></div>
-          <div>${copy.port}<strong>${vehicle.port}</strong></div>
-          <div>${copy.tier}<strong>${vehicle.tier === "premium" ? copy.premium : copy.standard}</strong></div>
+          <div>${mileageLabel}<strong>${escapeHtml(vehicle.mileage)}</strong></div>${opportunitySpecs}
         </div>
-        <p class="vehicle-note">${vehicle.note}</p>
+        <p class="vehicle-note">${escapeHtml(note)}</p>
         <div class="card-actions">
-          <button class="button secondary" type="button" data-index="${inventoryIndex}"${requestNote}>${copy.request}</button>
+          <button class="button secondary" type="button" data-index="${index}">${requestLabel}</button>
         </div>
       </div>
     </article>
@@ -951,10 +944,8 @@ function renderVehicleCards(vehicles, startIndex, badgeLabel, requestNoteBuilder
 
 function renderInventory() {
   const copy = t();
-  const weeklyVehicles = inventory.slice(0, 3);
-  const opportunityVehicles = inventory.slice(3);
-  weeklyGrid.innerHTML = renderVehicleCards(weeklyVehicles, 0, copy.weeklyBadge, copy.weeklyMariaNote);
-  grid.innerHTML = renderVehicleCards(opportunityVehicles, 3, copy.inventoryLabels.targetBadge);
+  weeklyGrid.innerHTML = renderVehicleCards(featuredTargets, true);
+  grid.innerHTML = renderVehicleCards(sourcingOpportunities);
   setText("#weeklyTitle", copy.weeklyTitle);
   setText("#weeklyCopy", copy.weeklyCopy);
 }
@@ -1751,15 +1742,14 @@ function resetIntakeForm() {
   setTier("standard", t().tierDefault);
 }
 
-function requestVehicle(index, requestNote = "") {
+function requestVehicle(vehicle, requestNote = "") {
   clearIntakeHandoff();
-  const vehicle = requestNote ? { ...inventory[index], requestNote } : inventory[index];
   vehicleYearSelect.value = String(vehicle.year);
   vehicleMakeSelect.value = vehicle.make;
   renderModels(vehicle.make);
   vehicleModelInput.value = vehicle.model;
   setTier(vehicle.tier, t().tierShowroom);
-  openMariaWidget(vehicle, false);
+  openMariaWidget(requestNote ? { ...vehicle, requestNote } : vehicle, false);
 }
 
 function clearIntakeHandoff() {
@@ -1811,13 +1801,14 @@ function buildLeadSummary(data, leadId = "") {
 grid.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-index]");
   if (!button) return;
-  requestVehicle(Number(button.dataset.index), button.dataset.requestNote || "");
+  requestVehicle(sourcingOpportunities[Number(button.dataset.index)]);
 });
 
 weeklyGrid.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-index]");
   if (!button) return;
-  requestVehicle(Number(button.dataset.index), button.dataset.requestNote || "");
+  const vehicle = featuredTargets[Number(button.dataset.index)];
+  requestVehicle(vehicle, t().weeklyMariaNote(vehicle));
 });
 
 mariaLauncher.addEventListener("click", () => openMariaWidget(null, false));
