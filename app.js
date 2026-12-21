@@ -1,11 +1,11 @@
 const STRIPE_CHECKOUT_URLS = {
   standard: "https://buy.stripe.com/cNifZhbdEeACg6Sczf73G04",
-  premium: ""
+  premium: "https://buy.stripe.com/5kQ28r81sfEG8EqgPv73G06"
 };
 
 const STRIPE_CHECKOUT_READY = {
   standard: true,
-  premium: false
+  premium: true
 };
 
 const MARIA_AUDIO_CLIPS = {
@@ -191,8 +191,8 @@ const translations = {
       email: "Open email draft",
       checkout: "Continue to Stripe",
       prepared: (leadId) => `Lead ID ${leadId}. Open the draft and press Send in your email app, or copy the request and send it to rowtronicconsulting@gmail.com.`,
-      standard: "After the team confirms the service scope and refund terms, use the Stripe link to pay the concierge fee. Stripe receives your Lead ID. Send the vehicle request separately.",
-      premium: "Premium checkout is pending. The team can follow up about payment after reviewing your request."
+      paymentReady: "After the team confirms the service scope and refund terms, use the Stripe link to pay the concierge fee. Stripe receives your Lead ID. Send the vehicle request separately.",
+      paymentPending: "Online checkout is currently unavailable for this request. The team can follow up about payment after reviewing your request."
     }
   },
   es: {
@@ -348,8 +348,8 @@ const translations = {
       email: "Abrir borrador de correo",
       checkout: "Continuar a Stripe",
       prepared: (leadId) => `ID de solicitud ${leadId}. Abre el borrador y pulsa Enviar en tu aplicación de correo, o copia la solicitud y envíala a rowtronicconsulting@gmail.com.`,
-      standard: "Cuando el equipo confirme el alcance del servicio y las condiciones de reembolso, utiliza el enlace de Stripe para pagar la tarifa. Stripe recibe el ID. Envía la solicitud del vehículo por separado.",
-      premium: "El pago Premium está pendiente. El equipo puede contactarte sobre el pago después de revisar tu solicitud."
+      paymentReady: "Cuando el equipo confirme el alcance del servicio y las condiciones de reembolso, utiliza el enlace de Stripe para pagar la tarifa. Stripe recibe el ID. Envía la solicitud del vehículo por separado.",
+      paymentPending: "El pago en línea no está disponible para esta solicitud. El equipo puede contactarte sobre el pago después de revisar tu solicitud."
     }
   }
 };
@@ -1774,7 +1774,7 @@ function applyIntakeHandoffLanguage() {
   intakeCheckout.textContent = copy.checkout;
   if (preparedIntakeTier) {
     formNote.textContent = copy.prepared(intakeLeadId);
-    setText("#intakePaymentNote", copy[preparedIntakeTier]);
+    setText("#intakePaymentNote", intakeCheckout.hidden ? copy.paymentPending : copy.paymentReady);
   }
 }
 
