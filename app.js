@@ -380,7 +380,11 @@ const mariaTranslations = {
     stateVerifying: "Verifying buyer details",
     stateHandoff: "Handoff ready",
     nameLabel: "Full name",
-    vehicleLabel: "What vehicle are you looking for?",
+    vehicleLabel: "Message Maria",
+    vehiclePlaceholder: "I’m looking for a 2024 Mercedes-Benz G-Class",
+    conversationLabel: "Conversation with Maria",
+    send: "Send",
+    stopAudio: "Stop audio",
     destinationLabel: "Destination",
     budgetLabel: "Budget in USD",
     addressLabel: "Destination city or port",
@@ -408,7 +412,7 @@ const mariaTranslations = {
     checkoutReply: "Send your request using email or WhatsApp. After the team confirms the scope and refund terms, use Stripe to pay the service fee with this Lead ID.",
     checkoutPendingReply: "The Premium Concierge payment link is being updated. Your buyer packet is ready, and the team can send the correct secure payment link.",
     resetReply: "Maria is reset. Tell me what vehicle you want to source.",
-    voiceUnavailable: "Maria voice is being prepared. You can continue with the chat request.",
+    voiceUnavailable: "Audio didn’t play. You can continue by text.",
       nextPrompts: {
         name: "May I have the buyer's full name first?",
         vehicle: "What vehicle should I help you find?",
@@ -468,7 +472,11 @@ const mariaTranslations = {
     stateVerifying: "Verificando datos",
     stateHandoff: "Handoff listo",
     nameLabel: "Nombre completo",
-    vehicleLabel: "Que vehiculo buscas?",
+    vehicleLabel: "Escribe a Maria",
+    vehiclePlaceholder: "Busco un Mercedes-Benz G-Class 2024",
+    conversationLabel: "Conversación con Maria",
+    send: "Enviar",
+    stopAudio: "Detener audio",
     destinationLabel: "Destino",
     budgetLabel: "Presupuesto en USD",
     addressLabel: "Ciudad o puerto de destino",
@@ -496,7 +504,7 @@ const mariaTranslations = {
     checkoutReply: "Envía tu solicitud por correo o WhatsApp. Cuando el equipo confirme el alcance y las condiciones de reembolso, usa Stripe para pagar la tarifa con este ID.",
     checkoutPendingReply: "El enlace de pago de Concierge Premium se esta actualizando. Tu paquete de comprador esta listo y el equipo puede enviar el enlace seguro correcto.",
     resetReply: "Maria fue reiniciada. Dime que vehiculo quieres buscar.",
-    voiceUnavailable: "La voz de Maria se esta preparando. Puedes continuar con la solicitud por chat.",
+    voiceUnavailable: "El audio no se reprodujo. Puedes continuar por texto.",
       nextPrompts: {
         name: "Puedo tener el nombre completo del comprador?",
         vehicle: "Que vehiculo quieres que busque?",
@@ -779,7 +787,7 @@ let mariaReturnFocus = null;
 let intakeLeadId = "";
 let preparedIntakeTier = "";
 
-const mariaStepOrder = ["name", "vehicle", "destination", "address", "mileage", "contact", "question", "confirm", "consent"];
+const mariaStepOrder = ["vehicle", "name", "destination", "address", "mileage", "contact", "question", "confirm", "consent"];
 
 function t() {
   return translations[currentLanguage];
@@ -1058,6 +1066,7 @@ function isMariaVoicePreviewAvailable() {
 }
 
 function mariaAudioLabel(clip = mariaAudioClip) {
+  if (mariaAudioPlayer) return mariaCopy().stopAudio;
   if (`${clip}`.startsWith("vehicle-")) return mariaCopy().audioLabels?.vehicle || mariaCopy().speak;
   return mariaCopy().audioLabels?.[clip] || mariaCopy().speak;
 }
@@ -1073,6 +1082,14 @@ function setMariaAudioClip(clip) {
     mariaSpeak.textContent = mariaAudioLabel(mariaAudioClip);
     mariaSpeak.title = mariaAudioLabel(mariaAudioClip);
   }
+}
+
+function stopMariaAudio() {
+  const player = mariaAudioPlayer;
+  if (!player) return;
+  mariaAudioPlayer = null;
+  player.pause();
+  setMariaAudioClip(mariaAudioClip);
 }
 
 function setMariaAudioAvailable(available) {
@@ -1111,30 +1128,30 @@ async function detectMariaAudio() {
 }
 
 function playMariaAudio(clip = mariaAudioClip) {
-  if (!mariaAudioAvailable) {
-    mariaWidgetState.textContent = mariaCopy().voiceUnavailable;
-    return;
-  }
-
+  if (!mariaAudioAvailable) return;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  if (mariaAudioPlayer) {
-    mariaAudioPlayer.pause();
-    mariaAudioPlayer.currentTime = 0;
-  }
+  stopMariaAudio();
 
   const src = mariaAudioSource(clip);
-  mariaAudioPlayer = new Audio(`${src}?v=20260901-vehicle-audio`);
-  mariaWidgetState.textContent = mariaAudioLabel(clip);
-  mariaAudioPlayer.addEventListener("ended", () => {
-    mariaWidgetState.textContent = mariaCopy().stateReady;
-  }, { once: true });
-  mariaAudioPlayer.addEventListener("error", () => {
-    setMariaAudioAvailable(false);
-    mariaWidgetState.textContent = mariaCopy().voiceUnavailable;
-  }, { once: true });
-  mariaAudioPlayer.play().catch(() => {
-    mariaWidgetState.textContent = mariaCopy().voiceUnavailable;
-  });
+  const player = new Audio(`${src}?v=20260901-vehicle-audio`);
+  mariaAudioPlayer = player;
+  setMariaAudioClip(clip);
+  const finish = (failed = false) => {
+    if (mariaAudioPlayer !== player) return;
+    stopMariaAudio();
+    if (failed) mariaWidgetState.textContent = mariaCopy().voiceUnavailable;
+  };
+  player.addEventListener("ended", () => finish(), { once: true });
+  player.addEventListener("error", () => finish(true), { once: true });
+  player.play().catch(() => finish(true));
+}
+
+function toggleMariaAudio() {
+  if (mariaAudioPlayer) {
+    stopMariaAudio();
+  } else {
+    playMariaAudio();
+  }
 }
 
 function mariaField(name) {
@@ -1168,7 +1185,7 @@ function mariaStepPrompt(step, data = getMariaWidgetData()) {
   const prompts = mariaCopy().nextPrompts;
   const promptMap = {
     name: prompts.name,
-    vehicle: data.name ? `${mariaCopy().confirmLine(data.name, data.address)} ${prompts.vehicle}` : prompts.vehicle,
+    vehicle: prompts.vehicle,
     destination: prompts.destination,
     address: prompts.address,
     mileage: data.budget ? prompts.mileage : prompts.budget,
@@ -1209,10 +1226,10 @@ function addMariaConversation(role, text) {
   const lastEntry = mariaConversationLog[mariaConversationLog.length - 1];
   if (lastEntry?.role === role && lastEntry?.text === text) return;
   mariaConversationLog.push({ role, text });
-  mariaConversationLog = mariaConversationLog.slice(-5);
-  mariaConversation.innerHTML = mariaConversationLog
-    .map((entry) => `<p class="maria-message ${entry.role}">${escapeHtml(entry.text)}</p>`)
-    .join("");
+  const message = document.createElement("p");
+  message.className = `maria-message ${role}`;
+  message.textContent = text;
+  mariaConversation.append(message);
   mariaConversation.scrollTop = mariaConversation.scrollHeight;
 }
 
@@ -1232,16 +1249,24 @@ function setMariaEngineState(state) {
   mariaPopover.dataset.mariaState = state;
 }
 
-function setMariaStep(index) {
+function updateMariaStepControls(activeStep) {
+  const copy = mariaCopy();
+  mariaBack.disabled = mariaStepIndex === 0;
+  mariaNext.textContent = activeStep === "vehicle" ? copy.send
+    : activeStep === "consent" ? copy.prepareButton : copy.next;
+  mariaNext.classList.toggle("primary", activeStep === "vehicle");
+  mariaNext.classList.toggle("secondary", activeStep !== "vehicle");
+  mariaStepLabel.textContent = copy.stepLabel(mariaStepIndex + 1, mariaStepOrder.length);
+}
+
+function setMariaStep(index, focusField = false) {
   mariaStepIndex = Math.max(0, Math.min(index, mariaStepOrder.length - 1));
   const activeStep = mariaStepOrder[mariaStepIndex];
   mariaStepPanels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.mariaStep === activeStep);
   });
   mariaWidgetForm.classList.toggle("is-final-step", activeStep === "consent");
-  mariaBack.disabled = mariaStepIndex === 0;
-  mariaNext.textContent = mariaStepIndex === mariaStepOrder.length - 1 ? mariaCopy().prepareButton : mariaCopy().next;
-  mariaStepLabel.textContent = mariaCopy().stepLabel(mariaStepIndex + 1, mariaStepOrder.length);
+  updateMariaStepControls(activeStep);
   mariaStepProgress.style.width = `${((mariaStepIndex + 1) / mariaStepOrder.length) * 100}%`;
   mariaConfirmSummary.textContent = mariaCopy().confirmSummary(getMariaWidgetData());
   setMariaEngineState(activeStep === "confirm" ? "verifying" : activeStep === "consent" ? "confirming" : "qualifying");
@@ -1250,6 +1275,7 @@ function setMariaStep(index) {
   else setMariaAudioClip(selectedConciergeVehicle?.audioClip || (selectedConciergeVehicle ? "vehicle" : "welcome"));
   mariaReply.textContent = mariaStepPrompt(activeStep);
   addMariaConversation("maria", mariaStepPrompt(activeStep));
+  if (focusField) mariaWidgetForm.querySelector(".is-active :is(input, select, textarea)")?.focus();
 }
 
 function advanceMariaStep() {
@@ -1258,12 +1284,26 @@ function advanceMariaStep() {
   if (!isMariaStepComplete(activeStep, data) && activeStep !== "question") {
     mariaReply.textContent = mariaStepPrompt(activeStep, data);
     addMariaConversation("maria", mariaReply.textContent);
+    mariaWidgetForm.querySelector(".is-active :is(input, select, textarea)")?.focus();
     return;
   }
 
   if (activeStep === "consent") {
     mariaWidgetForm.requestSubmit();
     return;
+  }
+
+  if (activeStep === "vehicle" && selectedConciergeVehicle) {
+    const { year, make, model, requestNote } = selectedConciergeVehicle;
+    const originalVehicle = `${year} ${make} ${model}`;
+    if (data.vehicle !== originalVehicle) {
+      stopMariaAudio();
+      selectedConciergeVehicle = null;
+      mariaWidgetMessage.textContent = mariaCopy().message;
+      if ([requestNote, `I am interested in the ${originalVehicle}.`].includes(data.question)) {
+        setMariaValue("question", "", true);
+      }
+    }
   }
 
   const visitorText = {
@@ -1279,12 +1319,17 @@ function advanceMariaStep() {
   addMariaConversation("visitor", visitorText);
 
   const nextIncomplete = firstIncompleteMariaStep(data);
+  if (activeStep === "contact" && nextIncomplete === "confirm") {
+    setMariaStep(stepIndexForMariaStep("question"), true);
+    return;
+  }
   const nextIndex = stepIndexForMariaStep(nextIncomplete);
-  setMariaStep(nextIndex <= mariaStepIndex ? mariaStepIndex + 1 : nextIndex);
+  setMariaStep(nextIndex <= mariaStepIndex ? mariaStepIndex + 1 : nextIndex, true);
 }
 
 function mariaPromptForData(data = getMariaWidgetData()) {
   const prompts = mariaCopy().nextPrompts;
+  if (!data.vehicle) return prompts.vehicle;
   if (!data.name) return prompts.name;
   if (!data.vehicle) return `${mariaCopy().confirmLine(data.name, data.address)} ${prompts.vehicle}`;
   if (!data.destination) return prompts.destination;
@@ -1568,12 +1613,14 @@ function speakMariaGreeting(vehicle = selectedConciergeVehicle) {
 
 function resetMariaWidget() {
   const copy = mariaCopy();
+  stopMariaAudio();
   selectedConciergeVehicle = null;
   currentMariaLeadId = createMariaLeadId();
   mariaLeadId.textContent = currentMariaLeadId;
   setMariaAudioClip("welcome");
   mariaWidgetForm.reset();
   mariaConversationLog = [];
+  mariaConversation.replaceChildren();
   addMariaConversation("maria", copy.conversationGreeting);
   mariaWidgetTitle.textContent = copy.title;
   mariaWidgetMessage.textContent = copy.message;
@@ -1616,14 +1663,16 @@ function scheduleMariaNudge() {
   mariaNudgeTimer = window.setTimeout(showMariaNudge, 24000);
 }
 
-function openMariaWidget(vehicle = null, shouldSpeak = false) {
+function openMariaWidget(vehicle = null) {
   mariaReturnFocus = document.activeElement;
   mariaHasEngaged = true;
   hideMariaNudge();
-  if (vehicle) startFreshMariaPacket();
-  selectedConciergeVehicle = vehicle;
+  const fresh = vehicle || mariaConversationLog.length === 0;
+  if (vehicle) {
+    startFreshMariaPacket();
+    selectedConciergeVehicle = vehicle;
+  }
   mariaLeadId.textContent = currentMariaLeadId;
-  setMariaAudioClip(vehicle?.audioClip || (vehicle ? "vehicle" : "welcome"));
   if (vehicle) {
     setMariaValue("vehicle", `${vehicle.year} ${vehicle.make} ${vehicle.model}`, true);
     setMariaValue("mileage", vehicle.mileage, true);
@@ -1633,20 +1682,20 @@ function openMariaWidget(vehicle = null, shouldSpeak = false) {
   }
 
   const copy = mariaCopy();
-  mariaConversationLog = [];
-  addMariaConversation("maria", vehicle ? copy.conversationVehicle(vehicle) : copy.conversationGreeting);
+  if (fresh) {
+    mariaConversationLog = [];
+    mariaConversation.replaceChildren();
+    addMariaConversation("maria", vehicle ? copy.conversationVehicle(vehicle) : copy.conversationGreeting);
+    setMariaStep(0);
+  }
   mariaWidgetTitle.textContent = copy.title;
-  mariaWidgetMessage.textContent = vehicle ? copy.vehicleReply(vehicle) : copy.message;
-  mariaCheckoutPreview.classList.remove("is-visible", "is-muted");
-  mariaCheckoutButton.disabled = false;
-  setMariaHandoffVisible(false);
+  mariaWidgetMessage.textContent = selectedConciergeVehicle ? copy.vehicleReply(selectedConciergeVehicle) : copy.message;
   mariaPopover.classList.add("open");
   document.body.classList.add("maria-open");
   mariaPopover.setAttribute("aria-hidden", "false");
   mariaLauncher.style.display = "none";
-  setMariaStep(stepIndexForMariaStep(firstIncompleteMariaStep()));
   mariaClose.focus();
-  if (shouldSpeak) speakMariaGreeting(vehicle);
+  if (vehicle) playMariaAudio(vehicle.audioClip || "vehicle");
 }
 
 function closeMariaWidget() {
@@ -1654,7 +1703,7 @@ function closeMariaWidget() {
   document.body.classList.remove("maria-open");
   mariaPopover.setAttribute("aria-hidden", "true");
   mariaLauncher.style.display = "";
-  mariaAudioPlayer?.pause();
+  stopMariaAudio();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (mariaReturnFocus?.isConnected && mariaReturnFocus.getClientRects().length) {
     mariaReturnFocus.focus();
@@ -1683,7 +1732,7 @@ function prepareMariaRequest() {
   const fee = mariaTierFee(tier);
   const hasConsent = data.get("consent") === "on";
   const hasConfirmation = data.get("confirm") === "on";
-  const sensitive = mariaHasSensitiveQuestion(data.get("question"));
+  const sensitive = mariaHasSensitiveQuestion(`${packet.vehicle} ${packet.question}`);
   const summary = buildMariaLeadSummary(packet, tier);
 
   if (!hasConfirmation) {
@@ -1749,7 +1798,7 @@ function requestVehicle(vehicle, requestNote = "") {
   renderModels(vehicle.make);
   vehicleModelInput.value = vehicle.model;
   setTier(vehicle.tier, t().tierShowroom);
-  openMariaWidget(requestNote ? { ...vehicle, requestNote } : vehicle, false);
+  openMariaWidget(requestNote ? { ...vehicle, requestNote } : vehicle);
 }
 
 function clearIntakeHandoff() {
@@ -1811,16 +1860,21 @@ weeklyGrid.addEventListener("click", (event) => {
   requestVehicle(vehicle, t().weeklyMariaNote(vehicle));
 });
 
-mariaLauncher.addEventListener("click", () => openMariaWidget(null, false));
-mariaNudge.addEventListener("click", () => openMariaWidget(null, false));
+mariaLauncher.addEventListener("click", () => openMariaWidget());
+mariaNudge.addEventListener("click", () => openMariaWidget());
 mariaClose.addEventListener("click", closeMariaWidget);
 mariaPopover.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMariaWidget();
 });
 mariaReset.addEventListener("click", resetMariaWidget);
-mariaSpeak.addEventListener("click", () => playMariaAudio());
-mariaBack.addEventListener("click", () => setMariaStep(mariaStepIndex - 1));
+mariaSpeak.addEventListener("click", toggleMariaAudio);
+mariaBack.addEventListener("click", () => setMariaStep(mariaStepIndex - 1, true));
 mariaNext.addEventListener("click", advanceMariaStep);
+mariaField("vehicle").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  advanceMariaStep();
+});
 mariaMainIntake.addEventListener("click", () => {
   closeMariaWidget();
 });
@@ -1879,6 +1933,8 @@ intakeResetTab.addEventListener("click", resetIntakeForm);
 
 function applyMariaLanguage() {
   const copy = mariaCopy();
+  stopMariaAudio();
+  mariaConversation.setAttribute("aria-label", copy.conversationLabel);
   setText("#mariaLauncher span", copy.launcher);
   setText("#mariaNudgeText", copy.nudge);
   setText("#mariaWidgetKicker", copy.kicker);
@@ -1903,7 +1959,6 @@ function applyMariaLanguage() {
   setText("#mariaMainIntake", copy.mainIntake);
   setText("#mariaSpeak", copy.speak);
   setText("#mariaBack", copy.back);
-  setText("#mariaNext", mariaStepIndex === mariaStepOrder.length - 1 ? copy.prepareButton : copy.next);
   setText("#mariaReset", copy.reset);
   const activeCheckoutTier = mariaCheckoutButton.dataset.tier;
   if (activeCheckoutTier) setText("#mariaFeeLane", t().selects.tierOptions[activeCheckoutTier === "premium" ? 1 : 0]);
@@ -1937,7 +1992,7 @@ function applyMariaLanguage() {
   mariaLauncher.setAttribute("aria-label", copy.launcher);
   mariaNudge.setAttribute("aria-label", copy.launcher);
   setPlaceholder("#mariaName", currentLanguage === "es" ? "Nombre del cliente" : "Client name");
-  setPlaceholder("#mariaVehicle", currentLanguage === "es" ? "2024 Mercedes-Benz G-Class" : "2024 Mercedes-Benz G-Class");
+  setPlaceholder("#mariaVehicle", copy.vehiclePlaceholder);
   setPlaceholder("#mariaDestination", currentLanguage === "es" ? "Jamaica" : "Jamaica");
   setPlaceholder("#mariaAddress", currentLanguage === "es" ? "Kingston, Jamaica" : "Kingston, Jamaica");
   setOptionText(mariaField("budget"), 0, t().selects.budget);
@@ -1949,7 +2004,7 @@ function applyMariaLanguage() {
   if (mariaPopover.classList.contains("open")) {
     setMariaStep(mariaStepIndex);
   } else {
-    mariaStepLabel.textContent = copy.stepLabel(mariaStepIndex + 1, mariaStepOrder.length);
+    updateMariaStepControls(mariaStepOrder[mariaStepIndex]);
   }
   t().selects.timelineOptions.forEach((text, index) => setOptionText(mariaField("timeline"), index, text));
 }

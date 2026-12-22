@@ -28,7 +28,7 @@ Run `node tools/generate-maria-tts.mjs welcome` and `node tools/generate-maria-t
 
 ## Customer Experience
 
-Maria does not autoplay. The visitor taps the audio button if they want to hear the current approved prompt. This avoids mobile autoplay restrictions and prevents device/browser voice surprises.
+Opening **Chat with Maria** starts a text conversation. Selecting a vehicle from either showroom section plays its approved intro once from the vehicle click. If the browser blocks playback, buyers can continue by text or retry with the audio button. The same button stops or replays the clip.
 
 The public button remains hidden until `assets/audio/maria-welcome.mp3` exists on the deployed site.
 
