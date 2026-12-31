@@ -863,8 +863,7 @@ textarea:focus {
   margin-top: 8px;
 }
 
-#intakeCheckout[hidden],
-.maria-lead-id[hidden] {
+#intakeCheckout[hidden] {
   display: none;
 }
 
@@ -1054,18 +1053,35 @@ textarea:focus {
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(62, 183, 173, 0.14);
 }
 
-.maria-top-actions {
+.maria-top-bar {
   position: sticky;
   top: 0;
   z-index: 5;
+  display: grid;
+  gap: 4px;
+  margin: -10px -10px -4px;
+  padding: 4px 6px 8px;
+  background: #090c0f;
+}
+
+.maria-top-actions,
+.maria-reference-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.maria-top-actions {
   justify-content: flex-end;
-  margin: -10px -10px -4px;
-  padding: 0 0 6px;
-  background: linear-gradient(180deg, rgba(9, 12, 15, 0.98), rgba(9, 12, 15, 0.72));
-  backdrop-filter: blur(10px);
+}
+
+.maria-reference-row {
+  justify-content: space-between;
+}
+
+#mariaEditVehicle[hidden] {
+  display: none;
 }
 
 .maria-close,
@@ -1155,8 +1171,8 @@ textarea:focus {
   flex-wrap: wrap;
   gap: 4px;
   align-items: center;
-  margin-top: 8px;
-  padding: 7px 9px;
+  max-width: 100%;
+  padding: 5px 7px;
   color: var(--muted);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(215, 222, 226, 0.18);
@@ -1166,6 +1182,8 @@ textarea:focus {
 }
 
 .maria-lead-id strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--platinum);
 }
 
@@ -1714,7 +1732,6 @@ textarea:focus {
     width: auto;
   }
 
-  .maria-widget-head,
   .maria-field-row {
     grid-template-columns: 1fr;
   }
@@ -1723,12 +1740,15 @@ textarea:focus {
     height: 100%;
     max-height: 100%;
     overflow: auto;
-    gap: 12px;
+    align-content: start;
+    gap: 10px;
     padding: 12px;
     -webkit-overflow-scrolling: touch;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
-  .maria-top-actions {
+  .maria-top-bar {
     top: 0;
     margin: -4px -4px 0;
     padding: 4px 4px 8px;
@@ -1741,7 +1761,7 @@ textarea:focus {
   }
 
   .maria-reset {
-    padding: 0 12px;
+    padding: 0 8px;
   }
 
   .maria-widget-card h2 {
@@ -1754,6 +1774,7 @@ textarea:focus {
   }
 
   .maria-widget-head {
+    grid-template-columns: 48px minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -1767,12 +1788,12 @@ textarea:focus {
   }
 
   .maria-widget-head img {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
 
-  .maria-lead-id {
-    font-size: 0.66rem;
+  .maria-widget-card .maria-lead-id {
+    font-size: 0.75rem;
   }
 
   .region-strip div {
@@ -1794,6 +1815,29 @@ textarea:focus {
 
   .hero {
     min-height: 760px;
+  }
+}
+
+@media (max-width: 640px) {
+  .maria-widget-form input,
+  .maria-widget-form select,
+  .maria-widget-form textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 620px) {
+  #mariaWidgetMessage,
+  .maria-step-meter {
+    display: none;
+  }
+
+  .maria-status {
+    margin-top: 2px;
+  }
+
+  .maria-conversation {
+    max-height: 40px;
   }
 }
 

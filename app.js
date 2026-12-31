@@ -381,6 +381,7 @@ const mariaTranslations = {
     stateHandoff: "Handoff ready",
     nameLabel: "Full name",
     vehicleLabel: "Message Maria",
+    editVehicle: "Edit vehicle request",
     vehiclePlaceholder: "I’m looking for a 2024 Mercedes-Benz G-Class",
     conversationLabel: "Conversation with Maria",
     send: "Send",
@@ -404,7 +405,7 @@ const mariaTranslations = {
     checkoutButton: "Continue to secure website checkout",
     checkoutButtonPending: "Premium checkout setup pending",
     paymentNote: "This is the concierge service fee only. It does not include vehicle price, shipping, taxes, customs, title, dealer, or export costs. Maria does not collect card details in chat.",
-    leadLabel: "Lead ID",
+    leadLabel: "Lead ID:",
     initialReply: "Welcome to Alpha Platinum. I'm Maria, your AI concierge. Tell me what vehicle you want and I will help build your buyer packet.",
     consentReply: "I can prepare the request, but I need your consent before Alpha Platinum / Rowtronic can contact you about it.",
     guardrailReply: "I do not want to guess on that. I can add your question to the buyer request and have the Alpha Platinum team follow up with the right answer.",
@@ -473,6 +474,7 @@ const mariaTranslations = {
     stateHandoff: "Handoff listo",
     nameLabel: "Nombre completo",
     vehicleLabel: "Escribe a Maria",
+    editVehicle: "Editar vehículo",
     vehiclePlaceholder: "Busco un Mercedes-Benz G-Class 2024",
     conversationLabel: "Conversación con Maria",
     send: "Enviar",
@@ -496,7 +498,7 @@ const mariaTranslations = {
     checkoutButton: "Continuar al checkout seguro",
     checkoutButtonPending: "Checkout Premium pendiente",
     paymentNote: "Esta es solo la tarifa de servicio concierge. No incluye precio del vehículo, envío, impuestos, aduana, título, dealer ni costos de exportación. Maria no recopila datos de tarjeta en el chat.",
-    leadLabel: "Lead ID",
+    leadLabel: "ID de solicitud:",
     initialReply: "Bienvenido a Alpha Platinum. Soy Maria, tu conserje AI. Dime que vehiculo buscas y te ayudo a preparar el paquete del comprador.",
     consentReply: "Puedo preparar la solicitud, pero necesito tu consentimiento antes de que Alpha Platinum / Rowtronic pueda contactarte.",
     guardrailReply: "No quiero adivinar esa respuesta. Puedo agregar tu pregunta a la solicitud para que el equipo de Alpha Platinum responda correctamente.",
@@ -745,6 +747,7 @@ const mariaWidgetState = document.querySelector("#mariaWidgetState");
 const mariaWidgetTitle = document.querySelector("#mariaWidgetTitle");
 const mariaWidgetMessage = document.querySelector("#mariaWidgetMessage");
 const mariaLeadId = document.querySelector("#mariaLeadId");
+const mariaEditVehicle = document.querySelector("#mariaEditVehicle");
 const mariaConversation = document.querySelector("#mariaConversation");
 const mariaStepLabel = document.querySelector("#mariaStepLabel");
 const mariaStepProgress = document.querySelector("#mariaStepProgress");
@@ -1262,6 +1265,7 @@ function updateMariaStepControls(activeStep) {
 function setMariaStep(index, focusField = false) {
   mariaStepIndex = Math.max(0, Math.min(index, mariaStepOrder.length - 1));
   const activeStep = mariaStepOrder[mariaStepIndex];
+  mariaEditVehicle.hidden = activeStep === "vehicle";
   mariaStepPanels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.mariaStep === activeStep);
   });
@@ -1427,7 +1431,6 @@ async function copyMariaEmailRequest() {
 function setMariaHandoffVisible(visible) {
   mariaHandoffActions.classList.toggle("is-visible", visible);
   mariaHandoffActions.setAttribute("aria-hidden", String(!visible));
-  mariaLeadId.closest("p").hidden = !visible;
   if (!visible) {
     mariaPreparedSummary = "";
     mariaEmailOptions.hidden = true;
@@ -1694,7 +1697,8 @@ function openMariaWidget(vehicle = null) {
   document.body.classList.add("maria-open");
   mariaPopover.setAttribute("aria-hidden", "false");
   mariaLauncher.style.display = "none";
-  mariaClose.focus();
+  mariaClose.focus({ preventScroll: true });
+  if (fresh) mariaPopover.querySelector(".maria-widget-card").scrollTop = 0;
   if (vehicle) playMariaAudio(vehicle.audioClip || "vehicle");
 }
 
@@ -1869,6 +1873,7 @@ mariaPopover.addEventListener("keydown", (event) => {
 mariaReset.addEventListener("click", resetMariaWidget);
 mariaSpeak.addEventListener("click", toggleMariaAudio);
 mariaBack.addEventListener("click", () => setMariaStep(mariaStepIndex - 1, true));
+mariaEditVehicle.addEventListener("click", () => setMariaStep(0, true));
 mariaNext.addEventListener("click", advanceMariaStep);
 mariaField("vehicle").addEventListener("keydown", (event) => {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
@@ -1943,6 +1948,7 @@ function applyMariaLanguage() {
   setText("#mariaWidgetState", copy.stateReady);
   setText("#mariaNameLabel", copy.nameLabel);
   setText("#mariaVehicleLabel", copy.vehicleLabel);
+  setText("#mariaEditVehicle", copy.editVehicle);
   setText("#mariaDestinationLabel", copy.destinationLabel);
   setText("#mariaBudgetLabel", copy.budgetLabel);
   setText("#mariaAddressLabel", copy.addressLabel);
