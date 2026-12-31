@@ -4,7 +4,7 @@
   --panel-strong: #191f24;
   --ink: #f5f7f8;
   --muted: #aab2b8;
-  --subtle: #727d86;
+  --subtle: #98a5af;
   --line: #2a333b;
   --platinum: #d7dee2;
   --teal: #3eb7ad;
@@ -1019,22 +1019,22 @@ textarea:focus {
 
 .maria-popover {
   position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
   right: clamp(16px, 4vw, 34px);
   bottom: clamp(16px, 4vw, 34px);
   z-index: 40;
   width: min(470px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow: visible;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(18px) scale(0.98);
-  transition: opacity 180ms ease, transform 180ms ease;
 }
 
-.maria-popover.open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
+.maria-popover::backdrop {
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .maria-widget-card {
@@ -1114,12 +1114,9 @@ textarea:focus {
 }
 
 .maria-close:hover,
-.maria-close:focus-visible,
-.maria-reset:hover,
-.maria-reset:focus-visible {
+.maria-reset:hover {
   border-color: var(--aqua);
   color: var(--aqua);
-  outline: none;
 }
 
 .maria-widget-head {
@@ -1287,6 +1284,11 @@ textarea:focus {
   font: inherit;
   text-transform: none;
   letter-spacing: 0;
+}
+
+.maria-widget-card :is(input, select, textarea, .maria-conversation):focus-visible {
+  outline: 3px solid #64fff5;
+  outline-offset: -3px;
 }
 
 .maria-field-row {
@@ -1614,7 +1616,11 @@ textarea:focus {
 }
 
 .policy-header .brand {
-  flex-shrink: 0;
+  min-width: 0;
+}
+
+.policy-header .brand-mark {
+  flex: 0 0 46px;
 }
 
 .policy-header > a:last-child {
@@ -1856,6 +1862,11 @@ textarea:focus {
 }
 
 @media (max-width: 640px) {
+  .policy-header {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
   .topbar {
     min-height: 68px;
   }

@@ -740,6 +740,8 @@ const mariaLauncher = document.querySelector("#mariaLauncher");
 const mariaNudge = document.querySelector("#mariaNudge");
 const mariaNudgeText = document.querySelector("#mariaNudgeText");
 const mariaPopover = document.querySelector("#mariaPopover");
+const mariaCard = mariaPopover.querySelector(".maria-widget-card");
+const mariaTopBar = mariaCard.querySelector(".maria-top-bar");
 const mariaClose = document.querySelector("#mariaClose");
 const mariaReset = document.querySelector("#mariaReset");
 const mariaWidgetForm = document.querySelector("#mariaWidgetForm");
@@ -1224,13 +1226,19 @@ function stepIndexForMariaStep(step) {
   return Math.max(0, mariaStepOrder.indexOf(step));
 }
 
+function setMariaReply(text) {
+  mariaReply.lang = currentLanguage;
+  mariaReply.textContent = text;
+}
+
 function addMariaConversation(role, text) {
   if (!text) return;
-  const lastEntry = mariaConversationLog[mariaConversationLog.length - 1];
-  if (lastEntry?.role === role && lastEntry?.text === text) return;
-  mariaConversationLog.push({ role, text });
+  const lastEntry = mariaConversationLog.at(-1);
+  if (lastEntry?.role === role && lastEntry.text === text && lastEntry.language === currentLanguage) return;
+  mariaConversationLog.push({ role, text, language: currentLanguage });
   const message = document.createElement("p");
   message.className = `maria-message ${role}`;
+  if (role === "maria") message.lang = currentLanguage;
   message.textContent = text;
   mariaConversation.append(message);
   mariaConversation.scrollTop = mariaConversation.scrollHeight;
@@ -1277,7 +1285,7 @@ function setMariaStep(index, focusField = false) {
   if (activeStep === "confirm") setMariaAudioClip("confirm");
   else if (activeStep === "consent") setMariaAudioClip("consent");
   else setMariaAudioClip(selectedConciergeVehicle?.audioClip || (selectedConciergeVehicle ? "vehicle" : "welcome"));
-  mariaReply.textContent = mariaStepPrompt(activeStep);
+  setMariaReply(mariaStepPrompt(activeStep));
   addMariaConversation("maria", mariaStepPrompt(activeStep));
   if (focusField) mariaWidgetForm.querySelector(".is-active :is(input, select, textarea)")?.focus();
 }
@@ -1286,7 +1294,7 @@ function advanceMariaStep() {
   const data = getMariaWidgetData();
   const activeStep = mariaStepOrder[mariaStepIndex];
   if (!isMariaStepComplete(activeStep, data) && activeStep !== "question") {
-    mariaReply.textContent = mariaStepPrompt(activeStep, data);
+    setMariaReply(mariaStepPrompt(activeStep, data));
     addMariaConversation("maria", mariaReply.textContent);
     mariaWidgetForm.querySelector(".is-active :is(input, select, textarea)")?.focus();
     return;
@@ -1557,9 +1565,9 @@ function setMariaCheckout(tier, muted = false) {
 }
 
 function updateMariaConductorReply() {
-  if (!mariaPopover.classList.contains("open")) return;
+  if (!mariaPopover.open) return;
   setMariaEngineState("qualifying");
-  mariaReply.textContent = mariaPromptForData();
+  setMariaReply(mariaPromptForData());
 }
 
 function speakMariaGreeting(vehicle = selectedConciergeVehicle) {
@@ -1627,7 +1635,7 @@ function resetMariaWidget() {
   addMariaConversation("maria", copy.conversationGreeting);
   mariaWidgetTitle.textContent = copy.title;
   mariaWidgetMessage.textContent = copy.message;
-  mariaReply.textContent = copy.resetReply;
+  setMariaReply(copy.resetReply);
   setMariaStep(0);
   mariaCheckoutPreview.classList.remove("is-visible", "is-muted");
   mariaCheckoutButton.disabled = false;
@@ -1647,6 +1655,7 @@ function startFreshMariaPacket() {
 }
 
 function hideMariaNudge() {
+  mariaNudge.inert = true;
   mariaNudge.classList.remove("is-visible");
   mariaLauncher.classList.remove("is-pulsing");
   if (mariaNudgeTimer) {
@@ -1656,7 +1665,8 @@ function hideMariaNudge() {
 }
 
 function showMariaNudge() {
-  if (mariaHasEngaged || mariaPopover.classList.contains("open")) return;
+  if (mariaHasEngaged || mariaPopover.open) return;
+  mariaNudge.inert = false;
   mariaNudge.classList.add("is-visible");
   mariaLauncher.classList.add("is-pulsing");
 }
@@ -1667,6 +1677,7 @@ function scheduleMariaNudge() {
 }
 
 function openMariaWidget(vehicle = null) {
+  if (mariaPopover.open) return;
   mariaReturnFocus = document.activeElement;
   mariaHasEngaged = true;
   hideMariaNudge();
@@ -1693,23 +1704,20 @@ function openMariaWidget(vehicle = null) {
   }
   mariaWidgetTitle.textContent = copy.title;
   mariaWidgetMessage.textContent = selectedConciergeVehicle ? copy.vehicleReply(selectedConciergeVehicle) : copy.message;
-  mariaPopover.classList.add("open");
   document.body.classList.add("maria-open");
-  mariaPopover.setAttribute("aria-hidden", "false");
-  mariaLauncher.style.display = "none";
-  mariaClose.focus({ preventScroll: true });
-  if (fresh) mariaPopover.querySelector(".maria-widget-card").scrollTop = 0;
+  mariaPopover.showModal();
+  if (fresh) mariaCard.scrollTop = 0;
   if (vehicle) playMariaAudio(vehicle.audioClip || "vehicle");
 }
 
-function closeMariaWidget() {
-  mariaPopover.classList.remove("open");
+function closeMariaWidget({ restoreFocus = true } = {}) {
+  if (!mariaPopover.open) return;
+  mariaPopover.close();
   document.body.classList.remove("maria-open");
-  mariaPopover.setAttribute("aria-hidden", "true");
-  mariaLauncher.style.display = "";
   stopMariaAudio();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  if (mariaReturnFocus?.isConnected && mariaReturnFocus.getClientRects().length) {
+  if (!restoreFocus) return;
+  if (mariaReturnFocus?.isConnected && !mariaReturnFocus.inert && mariaReturnFocus.getClientRects().length) {
     mariaReturnFocus.focus();
   } else {
     mariaLauncher.focus();
@@ -1741,7 +1749,7 @@ function prepareMariaRequest() {
 
   if (!hasConfirmation) {
     setMariaEngineState("verifying");
-    mariaReply.textContent = `${copy.confirmLine(packet.name, packet.address)} ${copy.nextPrompts.confirm}`;
+    setMariaReply(`${copy.confirmLine(packet.name, packet.address)} ${copy.nextPrompts.confirm}`);
     setMariaStep(stepIndexForMariaStep("confirm"));
     mariaCheckoutPreview.classList.remove("is-visible", "is-muted");
     setMariaHandoffVisible(false);
@@ -1750,7 +1758,7 @@ function prepareMariaRequest() {
 
   if (!hasConsent) {
     setMariaEngineState("consent");
-    mariaReply.textContent = copy.consentReply;
+    setMariaReply(copy.consentReply);
     setMariaStep(stepIndexForMariaStep("consent"));
     mariaCheckoutPreview.classList.remove("is-visible", "is-muted");
     setMariaHandoffVisible(false);
@@ -1759,7 +1767,7 @@ function prepareMariaRequest() {
 
   if (sensitive) {
     setMariaEngineState("team");
-    mariaReply.textContent = `${copy.guardrailReply} ${copy.confirmLine(packet.name, packet.address)}`;
+    setMariaReply(`${copy.guardrailReply} ${copy.confirmLine(packet.name, packet.address)}`);
     addMariaConversation("maria", mariaReply.textContent);
     mariaCheckoutPreview.classList.remove("is-visible", "is-muted");
     updateMariaHandoffLinks(summary);
@@ -1770,10 +1778,10 @@ function prepareMariaRequest() {
   setMariaEngineState("checkout");
   setMariaCheckout(tier, false);
   updateMariaHandoffLinks(summary);
-  mariaReply.textContent = `${copy.packetReady(currentMariaLeadId, tierLabel, fee)} ${buildStripeCheckoutUrl(tier, {
+  setMariaReply(`${copy.packetReady(currentMariaLeadId, tierLabel, fee)} ${buildStripeCheckoutUrl(tier, {
     leadId: currentMariaLeadId,
     email: data.get("contact") || ""
-  }) ? copy.checkoutReply : copy.checkoutPendingReply}`;
+  }) ? copy.checkoutReply : copy.checkoutPendingReply}`);
   addMariaConversation("maria", mariaReply.textContent);
   setMariaAudioClip("handoff");
   setMariaEngineState("handoff");
@@ -1866,10 +1874,29 @@ weeklyGrid.addEventListener("click", (event) => {
 
 mariaLauncher.addEventListener("click", () => openMariaWidget());
 mariaNudge.addEventListener("click", () => openMariaWidget());
-mariaClose.addEventListener("click", closeMariaWidget);
-mariaPopover.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMariaWidget();
+mariaClose.addEventListener("click", () => closeMariaWidget());
+mariaPopover.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeMariaWidget();
 });
+mariaPopover.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab" || event.defaultPrevented) return;
+  const controls = Array.from(mariaPopover.querySelectorAll(
+    "a[href], button, input, select, textarea, summary, [tabindex]"
+  )).filter((control) => control.tabIndex >= 0 && !control.matches(":disabled") && control.getClientRects().length);
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+new ResizeObserver(() => {
+  mariaCard.style.scrollPaddingTop = `${mariaTopBar.offsetHeight + 8}px`;
+}).observe(mariaTopBar);
 mariaReset.addEventListener("click", resetMariaWidget);
 mariaSpeak.addEventListener("click", toggleMariaAudio);
 mariaBack.addEventListener("click", () => setMariaStep(mariaStepIndex - 1, true));
@@ -1881,7 +1908,8 @@ mariaField("vehicle").addEventListener("keydown", (event) => {
   advanceMariaStep();
 });
 mariaMainIntake.addEventListener("click", () => {
-  closeMariaWidget();
+  closeMariaWidget({ restoreFocus: false });
+  document.querySelector("#source").focus({ preventScroll: true });
 });
 mariaEmailHandoff.addEventListener("click", () => {
   if (!mariaPreparedSummary) return;
@@ -1991,7 +2019,7 @@ function applyMariaLanguage() {
     updateMariaHandoffLinks(buildMariaLeadSummary(getMariaWidgetData(), mariaLikelyTier(new FormData(mariaWidgetForm))));
   }
   if (!mariaReply.textContent || mariaReply.textContent.includes("Hi, I'm Maria") || mariaReply.textContent.includes("Hola, soy Maria")) {
-    mariaReply.textContent = copy.initialReply;
+    setMariaReply(copy.initialReply);
   }
   mariaClose.setAttribute("aria-label", copy.close);
   mariaReset.setAttribute("aria-label", copy.reset);
@@ -2007,7 +2035,7 @@ function applyMariaLanguage() {
   setPlaceholder("#mariaContact", "name@example.com");
   setPlaceholder("#mariaQuestion", currentLanguage === "es" ? "Version, color, envio, tiempo..." : "Trim, color, shipping needs, timing...");
   applyMariaVoiceAvailability();
-  if (mariaPopover.classList.contains("open")) {
+  if (mariaPopover.open) {
     setMariaStep(mariaStepIndex);
   } else {
     updateMariaStepControls(mariaStepOrder[mariaStepIndex]);
@@ -2019,6 +2047,7 @@ function applyLanguage(lang) {
   currentLanguage = lang;
   const copy = t();
   document.documentElement.lang = lang;
+  languageToggle.setAttribute("aria-label", lang === "es" ? "EN ES: Cambiar idioma" : "EN ES: Switch language");
   document.title = copy.pageTitle;
   document.querySelector('meta[name="description"]')?.setAttribute("content", copy.metaDescription);
 

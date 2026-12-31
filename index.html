@@ -20,12 +20,12 @@
   <link rel="icon" type="image/png" href="alpha-platinum-mark.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="showroom-hero.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=maria-chat-2">
+  <link rel="stylesheet" href="styles.css?v=accessibility-1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="topbar">
-    <a class="brand" href="#main-content" aria-label="Alpha Platinum Auto Broker home">
+    <a class="brand" href="#main-content">
       <span class="brand-mark">
         <img src="alpha-platinum-mark.png" alt="" aria-hidden="true">
       </span>
@@ -43,7 +43,7 @@
       <a href="#contact">Contact</a>
       <a href="refunds.html" data-refund-link>Refund Policy</a>
     </nav>
-    <button class="language-toggle" type="button" aria-label="Language toggle">
+    <button class="language-toggle" type="button" aria-label="EN ES: Switch language">
       <span class="active" data-lang="en">EN</span>
       <span data-lang="es">ES</span>
     </button>
@@ -135,7 +135,7 @@
       </div>
     </section>
 
-    <section class="split-section" id="source">
+    <section class="split-section" id="source" tabindex="-1">
       <div class="source-panel">
         <p class="eyebrow">Custom Procurement Intake</p>
         <h2>Tell us what you’re looking for</h2>
@@ -378,21 +378,21 @@
     </section>
   </main>
 
-  <button class="maria-launcher" id="mariaLauncher" type="button" aria-label="Chat with Maria">
+  <button class="maria-launcher" id="mariaLauncher" type="button" aria-haspopup="dialog" aria-controls="mariaPopover" aria-label="Chat with Maria">
     <img src="assets/maria-v3-avatar-blueprint.jpg" alt="" aria-hidden="true">
     <span>Chat with Maria</span>
   </button>
-  <button class="maria-nudge" id="mariaNudge" type="button" aria-label="Open Maria assistant">
+  <button class="maria-nudge" id="mariaNudge" type="button" inert aria-haspopup="dialog" aria-label="Open Maria assistant">
     <span id="mariaNudgeText">Need help choosing? I can prepare your request.</span>
   </button>
 
-  <aside class="maria-popover" id="mariaPopover" aria-live="polite" aria-hidden="true">
-    <div class="maria-widget-card" role="dialog" aria-modal="false" aria-labelledby="mariaWidgetTitle">
+  <dialog class="maria-popover" id="mariaPopover" aria-labelledby="mariaWidgetTitle">
+    <div class="maria-widget-card">
       <div class="maria-top-bar">
         <div class="maria-top-actions">
           <button class="maria-reset" id="mariaSpeak" type="button" hidden>Play Maria intro</button>
           <button class="maria-reset" id="mariaReset" type="button" aria-label="Reset Maria assistant">Reset</button>
-          <button class="maria-close" id="mariaClose" type="button" aria-label="Close Maria assistant">X</button>
+          <button class="maria-close" id="mariaClose" type="button" autofocus aria-label="Close Maria assistant">X</button>
         </div>
         <div class="maria-reference-row">
           <p class="maria-lead-id"><span id="mariaLeadLabel">Lead ID:</span> <strong id="mariaLeadId"></strong></p>
@@ -412,7 +412,7 @@
         </div>
       </div>
       <form class="maria-widget-form" id="mariaWidgetForm">
-        <div class="maria-conversation" id="mariaConversation" role="log" aria-label="Conversation with Maria"></div>
+        <div class="maria-conversation" id="mariaConversation" role="log" tabindex="0" aria-label="Conversation with Maria"></div>
         <div class="maria-step-meter" aria-hidden="true">
           <span id="mariaStepLabel">Step 1 of 9</span>
           <i><b id="mariaStepProgress"></b></i>
@@ -452,7 +452,7 @@
         <button class="button primary full" id="mariaPrepare" type="submit">Prepare buyer request</button>
       </form>
       <section class="maria-widget-result" aria-live="polite">
-        <p id="mariaReply">Hi, I'm Maria. Tell me a little about your dream car and I will prepare it clearly for the team.</p>
+        <p id="mariaReply" lang="en">Hi, I'm Maria. Tell me a little about your dream car and I will prepare it clearly for the team.</p>
         <div class="maria-checkout-preview" id="mariaCheckoutPreview">
           <span id="mariaFeeLane">Premium Concierge Service</span>
           <strong id="mariaFeeAmount">$1,499</strong>
@@ -486,7 +486,7 @@
         <a class="button secondary" id="mariaMainIntake" href="#source">Open full intake</a>
       </div>
     </div>
-  </aside>
+  </dialog>
 
   <footer class="footer">
     <p>&copy; 2026 Rowtronic LLC. Alpha Platinum Auto Broker DBA. Independent vehicle procurement concierge.</p>
@@ -501,6 +501,6 @@
   </footer>
 
   <script src="featured-targets.js?v=1"></script>
-  <script src="app.js?v=maria-chat-2"></script>
+  <script src="app.js?v=accessibility-1"></script>
 </body>
 </html>
